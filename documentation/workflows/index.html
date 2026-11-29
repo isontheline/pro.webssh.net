@@ -4425,6 +4425,7 @@
 <li><strong>Skip the item and go on</strong></li>
 <li><strong>Send the item out by Error</strong>: the node gains an <em>Error</em> output, where the failing items go with the reason in their <code>error</code> field.</li>
 </ul>
+<p>To make a run fail yourself, add <strong>Stop with an error</strong> on the branch that means something is wrong, for instance after an <em>If</em> that checks a disk or an exit status. Its <strong>Message</strong> is the reason of the failure, shown on the run and in its history; it can use references, such as <code>{{ $host.name }}: {{ $json.text }}</code>. The run stops at the first item that reaches the node, and nothing after it runs. When no item reaches it, the run goes on.</p>
 <table>
 <thead>
 <tr>
@@ -4459,7 +4460,7 @@
 </tr>
 <tr>
 <td>Logic</td>
-<td>If, Filter, Merge, Wait</td>
+<td>If, Filter, Merge, Wait, Stop with an error</td>
 </tr>
 <tr>
 <td>Outputs</td>
@@ -4611,7 +4612,7 @@
   <small>
     
       Last update:
-      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date">November 25, 2026</span>
+      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date">November 29, 2026</span>
       
     
   </small>
