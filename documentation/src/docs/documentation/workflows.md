@@ -68,6 +68,8 @@ Every node has a **name** (used to refer to it), can be **disabled**, and says w
 * **Skip the item and go on**
 * **Send the item out by Error**: the node gains an *Error* output, where the failing items go with the reason in their `error` field.
 
+To make a run fail yourself, add **Stop with an error** on the branch that means something is wrong, for instance after an *If* that checks a disk or an exit status. Its **Message** is the reason of the failure, shown on the run and in its history; it can use references, such as `{{ $host.name }}: {{ $json.text }}`. The run stops at the first item that reaches the node, and nothing after it runs. When no item reaches it, the run goes on.
+
 | Family | Nodes |
 | --- | --- |
 | Triggers | Manual run, Terminal selection |
@@ -76,7 +78,7 @@ Every node has a **name** (used to refer to it), can be **disabled**, and says w
 | Tools | HTTP request, DNS lookup, Check a certificate, Check a port, Ping, Whois, Check e-mail setup, Calculate a subnet, Read a cron expression, Addresses of this device, Generate a password, Share a secret, Wake-on-LAN |
 | Transform | Set fields, Parse (JSON, lines, CSV), Baker operation, Baker recipe |
 | Code | JavaScript |
-| Logic | If, Filter, Merge, Wait |
+| Logic | If, Filter, Merge, Wait, Stop with an error |
 | Outputs | Result, Notification, Copy to clipboard |
 
 The Tools nodes use the same engines as the [Sysadmin Tools](/documentation/tools/) of WebSSH. *Baker operation* applies one operation of the Baker Toolkit; *Baker recipe* applies a recipe you saved there, and follows it when you change it.
