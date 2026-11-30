@@ -4148,9 +4148,10 @@
 </code></pre></div></p>
 <p>To set only <code>ssh-rsa</code> and <code>ssh-ed25519</code> host key algorithms, you can add the following line to your <code>ssh_config</code> file :
 <div class="highlight"><pre><span></span><code>Host *
-    HostKeyAlgorithms +ssh-rsa,+ssh-ed25519
+    HostKeyAlgorithms ssh-rsa,ssh-ed25519
 </code></pre></div></p>
 <p><code>^</code> character is not supported by WebSSH. Only <code>+</code> and <code>-</code> are supported to enable or disable algorithms without changing the default ones.</p>
+<p>Write the <code>+</code> or <code>-</code> character only once, at the very beginning of the list : it applies to every algorithm of the list (<code>MACs +hmac-sha1,hmac-sha1-96</code>). Algorithm names must be written exactly as in the tables below.</p>
 </details>
 <h2 id="ciphers">Ciphers</h2>
 <table>
@@ -4220,7 +4221,7 @@
 </code></pre></div></p>
 <p>To disable <code>twofish256-cbc</code> and <code>twofish128-cbc</code> ciphers, you can add the following line to your <code>ssh_config</code> file :
 <div class="highlight"><pre><span></span><code>Host *
-    Ciphers -twofish256-cbc,-twofish128-cbc
+    Ciphers -twofish256-cbc,twofish128-cbc
 </code></pre></div></p>
 <p>To set only <code>aes128-ctr</code> and <code>aes256-ctr</code> ciphers, you can add the following line to your <code>ssh_config</code> file :
 <div class="highlight"><pre><span></span><code>Host *
@@ -4279,7 +4280,7 @@
 </code></pre></div></p>
 <p>To disable <code>ssh-rsa</code> and <code>ssh-dss</code> host key algorithms, you can add the following line to your <code>ssh_config</code> file :
 <div class="highlight"><pre><span></span><code>Host *
-    HostKeyAlgorithms -ssh-rsa,-ssh-dss
+    HostKeyAlgorithms -ssh-rsa,ssh-dss
 </code></pre></div></p>
 <p>To set only <code>ssh-rsa</code> and <code>ssh-ed25519</code> host key algorithms, you can add the following line to your <code>ssh_config</code> file :
 <div class="highlight"><pre><span></span><code>Host *
@@ -4354,7 +4355,7 @@
 </code></pre></div></p>
 <p>To disable <code>diffie-hellman-group1-sha1</code>, <code>diffie-hellman-group14-sha1</code> and <code>diffie-hellman-group-exchange-sha1</code> key exchange algorithms, you can add the following line to your <code>ssh_config</code> file :
 <div class="highlight"><pre><span></span><code>Host *
-    KexAlgorithms -diffie-hellman-group1-sha1
+    KexAlgorithms -diffie-hellman-group1-sha1,diffie-hellman-group14-sha1,diffie-hellman-group-exchange-sha1
 </code></pre></div></p>
 <p>To set only <code>curve25519-sha256</code> and <code>ecdh-sha2-nistp256</code> key exchange algorithms, you can add the following line to your <code>ssh_config</code> file :
 <div class="highlight"><pre><span></span><code>Host *
@@ -4417,7 +4418,7 @@
 </code></pre></div></p>
 <p>To disable <code>hmac-sha1</code> and <code>hmac-ripemd160</code> MAC algorithms, you can add the following line to your <code>ssh_config</code> file :
 <div class="highlight"><pre><span></span><code>Host *
-    MACs -hmac-sha1,-hmac-ripemd160
+    MACs -hmac-sha1,hmac-ripemd160
 </code></pre></div></p>
 <p>To set only <code>hmac-sha2-256</code> and <code>hmac-sha2-512</code> MAC algorithms, you can add the following line to your <code>ssh_config</code> file :
 <div class="highlight"><pre><span></span><code>Host *
@@ -4430,7 +4431,7 @@
   <small>
     
       Last update:
-      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date">September 28, 2026</span>
+      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date">November 30, 2026</span>
       
     
   </small>
