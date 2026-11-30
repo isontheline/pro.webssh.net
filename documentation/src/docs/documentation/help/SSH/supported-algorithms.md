@@ -22,10 +22,12 @@ description: "Ciphers, host key algorithms, key exchange algorithms and MACs sup
     To set only `ssh-rsa` and `ssh-ed25519` host key algorithms, you can add the following line to your `ssh_config` file :
     ```ssh_config
     Host *
-        HostKeyAlgorithms +ssh-rsa,+ssh-ed25519
+        HostKeyAlgorithms ssh-rsa,ssh-ed25519
     ```
     
     `^` character is not supported by WebSSH. Only `+` and `-` are supported to enable or disable algorithms without changing the default ones.
+
+    Write the `+` or `-` character only once, at the very beginning of the list : it applies to every algorithm of the list (`MACs +hmac-sha1,hmac-sha1-96`). Algorithm names must be written exactly as in the tables below.
 
 ## Ciphers
 | Algorithm                        | Default Status |
@@ -55,7 +57,7 @@ description: "Ciphers, host key algorithms, key exchange algorithms and MACs sup
     To disable `twofish256-cbc` and `twofish128-cbc` ciphers, you can add the following line to your `ssh_config` file :
     ```ssh_config
     Host *
-        Ciphers -twofish256-cbc,-twofish128-cbc
+        Ciphers -twofish256-cbc,twofish128-cbc
     ```
 
     To set only `aes128-ctr` and `aes256-ctr` ciphers, you can add the following line to your `ssh_config` file :
@@ -88,7 +90,7 @@ description: "Ciphers, host key algorithms, key exchange algorithms and MACs sup
     To disable `ssh-rsa` and `ssh-dss` host key algorithms, you can add the following line to your `ssh_config` file :
     ```ssh_config
     Host *
-        HostKeyAlgorithms -ssh-rsa,-ssh-dss
+        HostKeyAlgorithms -ssh-rsa,ssh-dss
     ```
 
     To set only `ssh-rsa` and `ssh-ed25519` host key algorithms, you can add the following line to your `ssh_config` file :
@@ -125,7 +127,7 @@ description: "Ciphers, host key algorithms, key exchange algorithms and MACs sup
     To disable `diffie-hellman-group1-sha1`, `diffie-hellman-group14-sha1` and `diffie-hellman-group-exchange-sha1` key exchange algorithms, you can add the following line to your `ssh_config` file :
     ```ssh_config
     Host *
-        KexAlgorithms -diffie-hellman-group1-sha1
+        KexAlgorithms -diffie-hellman-group1-sha1,diffie-hellman-group14-sha1,diffie-hellman-group-exchange-sha1
     ```
 
     To set only `curve25519-sha256` and `ecdh-sha2-nistp256` key exchange algorithms, you can add the following line to your `ssh_config` file :
@@ -159,7 +161,7 @@ description: "Ciphers, host key algorithms, key exchange algorithms and MACs sup
     To disable `hmac-sha1` and `hmac-ripemd160` MAC algorithms, you can add the following line to your `ssh_config` file :
     ```ssh_config
     Host *
-        MACs -hmac-sha1,-hmac-ripemd160
+        MACs -hmac-sha1,hmac-ripemd160
     ```
 
     To set only `hmac-sha2-256` and `hmac-sha2-512` MAC algorithms, you can add the following line to your `ssh_config` file :
