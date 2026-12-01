@@ -539,6 +539,13 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#ask-an-ai" class="md-nav__link">
+    Ask an AI
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#javascript" class="md-nav__link">
     JavaScript
   </a>
@@ -4221,6 +4228,13 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#ask-an-ai" class="md-nav__link">
+    Ask an AI
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#javascript" class="md-nav__link">
     JavaScript
   </a>
@@ -4452,7 +4466,7 @@
 </tr>
 <tr>
 <td>Transform</td>
-<td>Set fields, Parse (JSON, lines, CSV), Baker operation, Baker recipe</td>
+<td>Set fields, Parse (JSON, lines, CSV), Ask an AI, Baker operation, Baker recipe</td>
 </tr>
 <tr>
 <td>Code</td>
@@ -4518,6 +4532,20 @@
 <p>A value inserted in an SSH command is quoted for the shell, so that a file name with a space or a <code>;</code> cannot change the command. <code>raw(...)</code> lifts that protection: use it only for a value you wrote yourself.</p>
 </details>
 <p>A <code>{{</code> that is not followed by <code>$</code> is left alone: Docker and Jinja templates in your commands are not touched.</p>
+<h3 id="ask-an-ai">Ask an AI</h3>
+<p><em>Ask an AI</em> gives a text of each item to a language model of the system and adds its answer to the item. You write <strong>what to ask</strong>, choose the <strong>text to read</strong> (the field <code>text</code> by default), and the shape of the <strong>answer</strong>:</p>
+<ul>
+<li><strong>A text</strong>: the answer is the field <code>text</code>.</li>
+<li><strong>One of a list</strong>: you type the choices, one per line; the answer is always one of them, in the field <code>choice</code>. Put an <em>If</em> after it.</li>
+<li><strong>Named fields</strong>: you name the fields and say what each holds; each becomes a field of the item.</li>
+</ul>
+<p>By default the model is the one of Apple Intelligence <strong>on your device</strong>: nothing leaves it. You can choose the larger model <strong>hosted by Apple</strong> (Private Cloud Compute, iOS 27 and later): the text is then sent to it, and its use is limited by a quota.</p>
+<p>The node asks about the first 20 items it receives (a setting) and leaves the others out. A text too long for the model is cut at its end, and the item then has <code>truncated</code> set to true.</p>
+<p>The answer is data like any other: it is never run by itself, and a value you place in a command is quoted like any other field. A model can be wrong: check what it says before acting on it, for instance with an <em>If</em> on a choice rather than on a free text.</p>
+<details class="note">
+<summary>A device that cannot run the model</summary>
+<p>The model needs a device that supports Apple Intelligence, with Apple Intelligence turned on. On another device the node shows a warning with the reason, and fails with that reason if a run reaches it; the rest of the workflow still runs. This matters for a workflow synced by iCloud between a recent Mac and an older iPhone.</p>
+</details>
 <h3 id="javascript">JavaScript</h3>
 <p>The <em>JavaScript</em> node transforms items with a script. It runs either once with all the items (<code>items</code>, and <code>$hosts</code> for their servers), or once per item (<code>item</code>, <code>$host</code>). Return an object, a list of objects, or nothing.</p>
 <p>The script only sees data: it has no network and no access to your servers. It is stopped after its timeout (10 seconds by default, 2 minutes at most). What it writes with <code>console.log</code> is shown with the run.</p>
@@ -4612,7 +4640,7 @@
   <small>
     
       Last update:
-      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date">November 29, 2026</span>
+      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date">December 1, 2026</span>
       
     
   </small>
