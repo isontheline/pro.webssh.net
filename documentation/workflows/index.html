@@ -4414,8 +4414,21 @@
 <td>Servers that need a reboot</td>
 <td>Lists the servers where an update asked for a reboot (Debian, Ubuntu)</td>
 </tr>
+<tr>
+<td>Explain this error</td>
+<td>From an error message selected in a terminal: what it means and what to check first, by <em>Ask an AI</em></td>
+</tr>
+<tr>
+<td>Log triage</td>
+<td>Has <em>Ask an AI</em> rate the latest errors of the journal of each server (ok, warning, critical) and notifies what is critical</td>
+</tr>
+<tr>
+<td>Server inventory</td>
+<td>Has <em>Ask an AI</em> bring what each server says of its system to three fields: distribution, version, kernel</td>
+</tr>
 </tbody>
 </table>
+<p>The last three use <em>Ask an AI</em> and need a device that can run its model; they carry its symbol in the list.</p>
 <details class="note">
 <summary>Commands that need rights</summary>
 <p>The examples that restart a service or change a password use <code>sudo -n</code>: without a password-less sudo they fail at once with a readable error, they never wait for a password.</p>
