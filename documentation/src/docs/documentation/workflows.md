@@ -76,7 +76,7 @@ To make a run fail yourself, add **Stop with an error** on the branch that means
 | SSH | Run a command |
 | Remote Files | Read a remote file, Write a remote file, List a remote folder |
 | Tools | HTTP request, DNS lookup, Check a certificate, Check a port, Ping, Whois, Check e-mail setup, Calculate a subnet, Read a cron expression, Addresses of this device, Generate a password, Share a secret, Wake-on-LAN |
-| Transform | Set fields, Parse (JSON, lines, CSV), Baker operation, Baker recipe |
+| Transform | Set fields, Parse (JSON, lines, CSV), Ask an AI, Baker operation, Baker recipe |
 | Code | JavaScript |
 | Logic | If, Filter, Merge, Wait, Stop with an error |
 | Outputs | Result, Notification, Copy to clipboard |
@@ -109,6 +109,22 @@ Helpers: `optional(...)` gives nothing instead of an error when the field does n
     A value inserted in an SSH command is quoted for the shell, so that a file name with a space or a `;` cannot change the command. `raw(...)` lifts that protection: use it only for a value you wrote yourself.
 
 A `{{` that is not followed by `$` is left alone: Docker and Jinja templates in your commands are not touched.
+
+### Ask an AI
+*Ask an AI* gives a text of each item to a language model of the system and adds its answer to the item. You write **what to ask**, choose the **text to read** (the field `text` by default), and the shape of the **answer**:
+
+* **A text**: the answer is the field `text`.
+* **One of a list**: you type the choices, one per line; the answer is always one of them, in the field `choice`. Put an *If* after it.
+* **Named fields**: you name the fields and say what each holds; each becomes a field of the item.
+
+By default the model is the one of Apple Intelligence **on your device**: nothing leaves it. You can choose the larger model **hosted by Apple** (Private Cloud Compute, iOS 27 and later): the text is then sent to it, and its use is limited by a quota.
+
+The node asks about the first 20 items it receives (a setting) and leaves the others out. A text too long for the model is cut at its end, and the item then has `truncated` set to true.
+
+The answer is data like any other: it is never run by itself, and a value you place in a command is quoted like any other field. A model can be wrong: check what it says before acting on it, for instance with an *If* on a choice rather than on a free text.
+
+??? note "A device that cannot run the model"
+    The model needs a device that supports Apple Intelligence, with Apple Intelligence turned on. On another device the node shows a warning with the reason, and fails with that reason if a run reaches it; the rest of the workflow still runs. This matters for a workflow synced by iCloud between a recent Mac and an older iPhone.
 
 ### JavaScript
 The *JavaScript* node transforms items with a script. It runs either once with all the items (`items`, and `$hosts` for their servers), or once per item (`item`, `$host`). Return an object, a list of objects, or nothing.
