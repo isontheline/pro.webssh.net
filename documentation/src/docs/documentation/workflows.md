@@ -43,6 +43,11 @@ The examples name no server: the nodes that run on hosts are flagged until you c
 | API health | Calls an endpoint with a token and tells whether it answers 200 |
 | Status of the selected service | From a unit name selected in a terminal: its systemd status |
 | Servers that need a reboot | Lists the servers where an update asked for a reboot (Debian, Ubuntu) |
+| Explain this error | From an error message selected in a terminal: what it means and what to check first, by *Ask an AI* |
+| Log triage | Has *Ask an AI* rate the latest errors of the journal of each server (ok, warning, critical) and notifies what is critical |
+| Server inventory | Has *Ask an AI* bring what each server says of its system to three fields: distribution, version, kernel |
+
+The last three use *Ask an AI* and need a device that can run its model; they carry its symbol in the list.
 
 ??? note "Commands that need rights"
     The examples that restart a service or change a password use `sudo -n`: without a password-less sudo they fail at once with a readable error, they never wait for a password.
