@@ -147,7 +147,7 @@ The nodes that work on servers have a **Run on** setting:
 A workflow opens **its own connections**, a few servers at a time, and closes them when it ends: it never types in your open terminals. Jump hosts are followed. When a server asks for a password, a passphrase or a host key confirmation, the usual connection sheet is shown.
 
 ## Run a workflow
-The **Run** button of the editor starts the workflow. When it has several triggers, or when its trigger asks for values, a sheet asks first.
+The **Run** button of the editor starts the workflow. When it has several triggers, or when its trigger asks for values, a sheet asks first. To start from one trigger without being asked which, choose **Run from this trigger** in the menu of that trigger (long press or right click), or in its settings.
 
 On the canvas, the run is read on the nodes:
 
