@@ -80,7 +80,7 @@ To make a run fail yourself, add **Stop with an error** on the branch that means
 | Triggers | Manual run, Terminal selection |
 | SSH | Run a command |
 | Remote Files | Read a remote file, Write a remote file, List a remote folder |
-| Terminal | Open sessions, Send a command |
+| Terminal | Open sessions, Send a command, Read the terminal |
 | Tools | HTTP request, DNS lookup, Check a certificate, Check a port, Ping, Whois, Check e-mail setup, Calculate a subnet, Read a cron expression, Addresses of this device, Generate a password, Share a secret, Wake-on-LAN |
 | Transform | Set fields, Parse (JSON, lines, CSV), Ask an AI, Baker operation, Baker recipe |
 | Code | JavaScript |
@@ -130,6 +130,13 @@ When the terminal is on a saved SSH host, its item carries that host: a node tha
 **Sessions** says which terminals: the **session of each item** (put *Open sessions* before), the **session the run came from** (the terminal where you selected the text that started the workflow), **all open sessions**, or **those of some hosts**. When no open terminal fits, the node fails.
 
 The values of the references are protected for the shell, as in *Run a command*.
+
+### Read the terminal
+*Read the terminal* gives what a terminal shows, as text, in the field `text`: its **last lines** (200 by default, up to 2 000, with what scrolled away), or its **visible screen**. **Sessions** says which terminals, as for *Send a command*; you get one item per terminal read. `truncated` is true when the terminal had more lines than you asked for, and `buffer` is `alternate` while a full-screen program (an editor, a pager, `top`) owns the terminal.
+
+It does not wait: after a command typed with *Send a command*, put a *Wait* node before it, long enough for the command to print. Nothing changes in the terminal, and your selection there stays.
+
+What a terminal shows can hold anything you typed or printed there. A workflow that reads it and then sends it elsewhere (an *HTTP request*, the hosted model of *Ask an AI*) sends that too.
 
 ### Ask an AI
 *Ask an AI* gives a text of each item to a language model of the system and adds its answer to the item. You write **what to ask**, choose the **text to read** (the field `text` by default), and the shape of the **answer**:
@@ -197,7 +204,7 @@ The **✦** button of the editor, beside the add button, asks an assistant about
 A workflow can run commands on your servers, so WebSSH keeps track of where it comes from, **per device**:
 
 * a workflow you made or changed on a device is trusted on that device;
-* a workflow that arrived through iCloud or from a file is not: its first run shows **Check before running**, the list of what it does outside its own data (the commands, the files, the hosts, what it types or runs in your open terminals), and waits for your agreement.
+* a workflow that arrived through iCloud or from a file is not: its first run shows **Check before running**, the list of what it does outside its own data (the commands, the files, the hosts, what it types, runs or reads in your open terminals), and waits for your agreement.
 
 ## Secrets
 Tokens and passwords used by a node (the token of an HTTP request, for instance) are stored in the **Keychain** of the device, never in the workflow. They are masked wherever a run is shown, and so are the passwords a workflow generates.
