@@ -196,7 +196,7 @@ On the Mac, an AI assistant connected to WebSSH ([API / MCP Server](/documentati
 
 * **read** a workflow and explain it: secrets are never included;
 * **change** it: you are shown what changes, node by node and on the canvas, and the previous state stays in the [versions](#versions);
-* **run** it and **read its runs**, to tell you why one failed.
+* **run** it and **read its runs**, to tell you why one failed. A workflow that types, runs or reads in your open terminals always asks you first, even when you let assistants run workflows without asking.
 
 The **✦** button of the editor, beside the add button, asks an assistant about the workflow on screen. An assistant never creates nor deletes a workflow.
 
