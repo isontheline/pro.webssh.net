@@ -80,7 +80,7 @@ To make a run fail yourself, add **Stop with an error** on the branch that means
 | Triggers | Manual run, Terminal selection |
 | SSH | Run a command |
 | Remote Files | Read a remote file, Write a remote file, List a remote folder |
-| Terminal | Open sessions |
+| Terminal | Open sessions, Send a command |
 | Tools | HTTP request, DNS lookup, Check a certificate, Check a port, Ping, Whois, Check e-mail setup, Calculate a subnet, Read a cron expression, Addresses of this device, Generate a password, Share a secret, Wake-on-LAN |
 | Transform | Set fields, Parse (JSON, lines, CSV), Ask an AI, Baker operation, Baker recipe |
 | Code | JavaScript |
@@ -121,6 +121,16 @@ A `{{` that is not followed by `$` is left alone: Docker and Jinja templates in 
 
 When the terminal is on a saved SSH host, its item carries that host: a node that follows can run on **Host of each item**. Such a node still opens its own connection: nothing is typed in the terminal.
 
+### Send a command
+*Send a command* works in terminals you already have open, where *Run a command* opens a connection of its own. It has two modes:
+
+* **In the terminal**: the text is typed there, as you would. It shows on screen and goes to whatever is running in that terminal: a shell, but also an editor or a password prompt, so make sure the terminal is waiting for a command. With **Press Return** off, the text is left on the line for you to check and run. Nothing comes back to the workflow; to read what was printed, add a *Wait* node after it.
+* **In the background**: the command runs on the connection of the session, with nothing on screen, and the node gives its output (`text`) and exit status (`exitCode`), like *Run a command*. It needs no saved password or key, since the session is already open. SSH sessions only, not through a jump host, and no command that asks a question.
+
+**Sessions** says which terminals: the **session of each item** (put *Open sessions* before), the **session the run came from** (the terminal where you selected the text that started the workflow), **all open sessions**, or **those of some hosts**. When no open terminal fits, the node fails.
+
+The values of the references are protected for the shell, as in *Run a command*.
+
 ### Ask an AI
 *Ask an AI* gives a text of each item to a language model of the system and adds its answer to the item. You write **what to ask**, choose the **text to read** (the field `text` by default), and the shape of the **answer**:
 
@@ -150,7 +160,7 @@ The nodes that work on servers have a **Run on** setting:
 * **Host of each item**: the server each incoming item comes from. Use it after a node that already ran on servers.
 * **Session the run came from**: the saved host of the terminal the workflow was started from.
 
-A workflow opens **its own connections**, a few servers at a time, and closes them when it ends: it never types in your open terminals. Jump hosts are followed. When a server asks for a password, a passphrase or a host key confirmation, the usual connection sheet is shown.
+A workflow opens **its own connections**, a few servers at a time, and closes them when it ends: these nodes never type in your open terminals. Only the nodes of the **Terminal** family work in them. Jump hosts are followed. When a server asks for a password, a passphrase or a host key confirmation, the usual connection sheet is shown.
 
 ## Run a workflow
 The **Run** button of the editor starts the workflow. When it has several triggers, or when its trigger asks for values, a sheet asks first. To start from one trigger without being asked which, choose **Run from this trigger** in the menu of that trigger (long press or right click), or in its settings.
@@ -187,7 +197,7 @@ The **✦** button of the editor, beside the add button, asks an assistant about
 A workflow can run commands on your servers, so WebSSH keeps track of where it comes from, **per device**:
 
 * a workflow you made or changed on a device is trusted on that device;
-* a workflow that arrived through iCloud or from a file is not: its first run shows **Check before running**, the list of what it does outside its own data (the commands, the files, the hosts), and waits for your agreement.
+* a workflow that arrived through iCloud or from a file is not: its first run shows **Check before running**, the list of what it does outside its own data (the commands, the files, the hosts, what it types or runs in your open terminals), and waits for your agreement.
 
 ## Secrets
 Tokens and passwords used by a node (the token of an HTTP request, for instance) are stored in the **Keychain** of the device, never in the workflow. They are masked wherever a run is shown, and so are the passwords a workflow generates.
