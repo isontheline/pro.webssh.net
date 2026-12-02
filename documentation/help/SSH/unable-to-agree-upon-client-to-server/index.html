@@ -1625,6 +1625,13 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#allow-weak-algorithms-for-one-connection-only" class="md-nav__link">
+    Allow Weak Algorithms for one connection only
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -4230,6 +4237,13 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#allow-weak-algorithms-for-one-connection-only" class="md-nav__link">
+    Allow Weak Algorithms for one connection only
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -4260,6 +4274,25 @@
 <li>Choose Allow Weak Algorithms</li>
 </ol>
 <p>After enabling this setting, you’ll be able to connect to your servers as before. However, keep in mind that this option reduces connection security, as weak algorithms are being used to establish the connection.</p>
+<h2 id="allow-weak-algorithms-for-one-connection-only">Allow Weak Algorithms for one connection only</h2>
+<p>Since WebSSH 33.6 you can keep the app setting on Exclude Weak Algorithms and make an exception for the servers that need it, an old switch or router for example :</p>
+<ol>
+<li>Edit the connection</li>
+<li>In the SSH section, tap Security</li>
+<li>Under Weak Algorithms, choose Allow Weak Algorithms</li>
+<li>Save</li>
+</ol>
+<p>The three choices are :</p>
+<ul>
+<li><strong>Inherit from WebSSH settings</strong> (default) : the connection follows Weak Algorithms Strategy.</li>
+<li><strong>Exclude Weak Algorithms</strong> : never for this connection, even when the app setting allows them.</li>
+<li><strong>Allow Weak Algorithms</strong> : for this connection only.</li>
+</ul>
+<p>The same can be written in your <a href="/documentation/help/SSH/ssh-config-file/">SSH Config File</a>, for every connection whose name matches the <code>Host</code> pattern :</p>
+<div class="highlight"><pre><span></span><code>Host cisco-*
+    #!WeakAlgorithms allow
+</code></pre></div>
+<p>When the three disagree, the SSH Config File wins over the connection, which wins over the app setting. The <code>Ciphers</code>, <code>HostKeyAlgorithms</code>, <code>KexAlgorithms</code> and <code>MACs</code> keywords still apply on top : see <a href="/documentation/help/SSH/supported-algorithms/">Supported Algorithms</a> to enable only the algorithms a server needs.</p>
 <details class="abstract">
 <summary>Related Errors</summary>
 <ul>
@@ -4275,7 +4308,7 @@
   <small>
     
       Last update:
-      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date">January 17, 2026</span>
+      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date">December 2, 2026</span>
       
     
   </small>
