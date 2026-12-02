@@ -52,6 +52,8 @@ Files are saved locally and accessible offline through the Files app.
 4. Choose from: **Files app** (any document, including iCloud Drive files)
 5. The file is transferred immediately
 
+To send a whole folder with its subfolders, see [Upload / Download Folders](/documentation/help/howtos/SFTP/upload-download-folders/).
+
 ## Editing Files Directly on the Server
 
 For quick edits — a config file, a script, a text file — you don't need to download, edit, and re-upload. WebSSH's built-in text editor lets you edit files in place:
@@ -100,7 +102,7 @@ See [iCloud Sync](/documentation/help/iCloud/).
     The user account doesn't have write permission on the destination folder. Use SSH to run `ls -la` and check ownership, then `chmod` or `chown` as needed.
 
 ??? question "Can't download a whole folder"
-    Since WebSSH 31.3 a folder can be downloaded or uploaded with its subfolders from the browser. On an older version, zip the folder first via SSH (`zip -r archive.zip folder/`), then download the archive.
+    Since WebSSH 31.3 a folder can be downloaded or uploaded with its subfolders from the browser: see [Upload / Download Folders](/documentation/help/howtos/SFTP/upload-download-folders/). On an older version, zip the folder first via SSH (`zip -r archive.zip folder/`), then download the archive.
 
 ??? question "The server has no SFTP subsystem"
     Routers, appliances and minimal containers often ship without `sftp-server`. Enable the **SCP** role on the connection instead: same file browser, transfers over SCP. See [SCP File Browser](/documentation/help/howtos/scp-file-browser/).
@@ -114,6 +116,7 @@ See [iCloud Sync](/documentation/help/iCloud/).
 ## Related Documentation
 
 - [Startup Folder Path](/documentation/help/howtos/SFTP/startup-folder-path/)
+- [Upload / Download Folders](/documentation/help/howtos/SFTP/upload-download-folders/)
 - [SCP File Browser](/documentation/help/howtos/scp-file-browser/)
 - [Edit a config file on a remote server from iPhone or iPad](/documentation/guides/edit-config-file-remote-server-iphone/)
 - [Search and Replace in Text Editor](/documentation/help/howtos/SFTP/search-replace-text-editor/)

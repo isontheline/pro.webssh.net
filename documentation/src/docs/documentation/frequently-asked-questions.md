@@ -102,9 +102,7 @@ description: "Answers to the most frequent questions about WebSSH: PRO purchase,
     If you want a better experience or to copy large amounts of text, you can use the top "..." menu, then choose "Copy" and select "Show Scrollback Buffer". This will open the full scrollback buffer in a separate view where you can easily select and copy large amounts of text.
 
 ??? abstract "How can I download a folder using SFTP?"
-    Unfortunately, WebSSH does not currently support downloading entire folders using SFTP. You can only download individual files one at a time.
-
-    A GitHub issue could be find to track this feature request : [#205](https://github.com/isontheline/pro.webssh.net/issues/205)
+    Since WebSSH 31.3, long press the folder in the SFTP browser (right click on the Mac) and choose **Download**: the folder is downloaded with its subfolders. A whole folder can be uploaded too, from the **⋯** menu. See [Upload / Download Folders](/documentation/help/howtos/SFTP/upload-download-folders/).
 
 ??? abstract "Do you offer student or educator discounts for WebSSH PRO?"
     Yes, students and educators can qualify for a discount on WebSSH PRO. 

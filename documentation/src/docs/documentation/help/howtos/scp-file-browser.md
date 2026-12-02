@@ -31,7 +31,7 @@ SCP also powers **Browse Files (SCP)**, a file browser opened from an SSH termin
     The terminal output pauses while an SCP operation runs and resumes right after. This browser is only offered on SSH terminals, not on Telnet or on the local shell.
 
 ## What you can do
-The SCP browser is the same screen as the SFTP one: browse, sort, show hidden files, upload and download files, upload and download whole folders, create files and folders, rename, delete, view images, edit text files in the [Text Editor](/documentation/help/howtos/SFTP/search-replace-text-editor/), share, copy a path or a name, favorites, *Jump to* a path, drag and drop.
+The SCP browser is the same screen as the SFTP one: browse, sort, show hidden files, upload and download files, [upload and download whole folders](/documentation/help/howtos/SFTP/upload-download-folders/), create files and folders, rename, delete, view images, edit text files in the [Text Editor](/documentation/help/howtos/SFTP/search-replace-text-editor/), share, copy a path or a name, favorites, *Jump to* a path, drag and drop.
 
 Differences with SFTP, due to the protocol:
 
