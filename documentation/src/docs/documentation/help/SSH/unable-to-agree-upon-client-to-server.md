@@ -22,6 +22,29 @@ To enable weak algorithms, follow these steps:
 
 After enabling this setting, you’ll be able to connect to your servers as before. However, keep in mind that this option reduces connection security, as weak algorithms are being used to establish the connection.
 
+## Allow Weak Algorithms for one connection only
+Since WebSSH 33.6 you can keep the app setting on Exclude Weak Algorithms and make an exception for the servers that need it, an old switch or router for example :
+
+1.	Edit the connection
+2.	In the SSH section, tap Security
+3.	Under Weak Algorithms, choose Allow Weak Algorithms
+4.	Save
+
+The three choices are :
+
+- **Inherit from WebSSH settings** (default) : the connection follows Weak Algorithms Strategy.
+- **Exclude Weak Algorithms** : never for this connection, even when the app setting allows them.
+- **Allow Weak Algorithms** : for this connection only.
+
+The same can be written in your [SSH Config File](/documentation/help/SSH/ssh-config-file/), for every connection whose name matches the `Host` pattern :
+
+```ssh_config
+Host cisco-*
+    #!WeakAlgorithms allow
+```
+
+When the three disagree, the SSH Config File wins over the connection, which wins over the app setting. The `Ciphers`, `HostKeyAlgorithms`, `KexAlgorithms` and `MACs` keywords still apply on top : see [Supported Algorithms](/documentation/help/SSH/supported-algorithms/) to enable only the algorithms a server needs.
+
 ??? abstract "Related Errors"
     - No matching mac algorithms supported
     - Unable to agree upon server-to-client MAC algorithm
