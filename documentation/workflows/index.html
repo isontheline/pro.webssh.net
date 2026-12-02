@@ -553,6 +553,13 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#read-the-terminal" class="md-nav__link">
+    Read the terminal
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#ask-an-ai" class="md-nav__link">
     Ask an AI
   </a>
@@ -4396,6 +4403,13 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#read-the-terminal" class="md-nav__link">
+    Read the terminal
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#ask-an-ai" class="md-nav__link">
     Ask an AI
   </a>
@@ -4643,7 +4657,7 @@
 </tr>
 <tr>
 <td>Terminal</td>
-<td>Open sessions, Send a command</td>
+<td>Open sessions, Send a command, Read the terminal</td>
 </tr>
 <tr>
 <td>Tools</td>
@@ -4728,6 +4742,10 @@
 </ul>
 <p><strong>Sessions</strong> says which terminals: the <strong>session of each item</strong> (put <em>Open sessions</em> before), the <strong>session the run came from</strong> (the terminal where you selected the text that started the workflow), <strong>all open sessions</strong>, or <strong>those of some hosts</strong>. When no open terminal fits, the node fails.</p>
 <p>The values of the references are protected for the shell, as in <em>Run a command</em>.</p>
+<h3 id="read-the-terminal">Read the terminal</h3>
+<p><em>Read the terminal</em> gives what a terminal shows, as text, in the field <code>text</code>: its <strong>last lines</strong> (200 by default, up to 2 000, with what scrolled away), or its <strong>visible screen</strong>. <strong>Sessions</strong> says which terminals, as for <em>Send a command</em>; you get one item per terminal read. <code>truncated</code> is true when the terminal had more lines than you asked for, and <code>buffer</code> is <code>alternate</code> while a full-screen program (an editor, a pager, <code>top</code>) owns the terminal.</p>
+<p>It does not wait: after a command typed with <em>Send a command</em>, put a <em>Wait</em> node before it, long enough for the command to print. Nothing changes in the terminal, and your selection there stays.</p>
+<p>What a terminal shows can hold anything you typed or printed there. A workflow that reads it and then sends it elsewhere (an <em>HTTP request</em>, the hosted model of <em>Ask an AI</em>) sends that too.</p>
 <h3 id="ask-an-ai">Ask an AI</h3>
 <p><em>Ask an AI</em> gives a text of each item to a language model of the system and adds its answer to the item. You write <strong>what to ask</strong>, choose the <strong>text to read</strong> (the field <code>text</code> by default), and the shape of the <strong>answer</strong>:</p>
 <ul>
@@ -4787,7 +4805,7 @@
 <p>A workflow can run commands on your servers, so WebSSH keeps track of where it comes from, <strong>per device</strong>:</p>
 <ul>
 <li>a workflow you made or changed on a device is trusted on that device;</li>
-<li>a workflow that arrived through iCloud or from a file is not: its first run shows <strong>Check before running</strong>, the list of what it does outside its own data (the commands, the files, the hosts, what it types or runs in your open terminals), and waits for your agreement.</li>
+<li>a workflow that arrived through iCloud or from a file is not: its first run shows <strong>Check before running</strong>, the list of what it does outside its own data (the commands, the files, the hosts, what it types, runs or reads in your open terminals), and waits for your agreement.</li>
 </ul>
 <h2 id="secrets">Secrets</h2>
 <p>Tokens and passwords used by a node (the token of an HTTP request, for instance) are stored in the <strong>Keychain</strong> of the device, never in the workflow. They are masked wherever a run is shown, and so are the passwords a workflow generates.</p>
