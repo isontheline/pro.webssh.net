@@ -68,6 +68,8 @@ Inside tmux, the scrollback belongs to tmux, not to the WebSSH terminal. To read
 2. Scroll with the arrow keys or **Page Up**/**Page Down** from the accessory row
 3. Press **q** to leave copy mode
 
+With `set -g mouse on` (see below) you can also scroll with a finger. By default, moving your finger **up** goes back in the history. To make the content follow your finger as in other iOS apps, turn on **Settings ▸ Advanced Settings ▸ SSH ▸ Natural Touch Scrolling**; it applies to the sessions opened afterwards, and to vim, less and other full-screen programs as well.
+
 To copy text, use the standard iOS selection gesture on the visible screen. For a long block, enter copy mode, page to the start, and select from there. See [scrollback buffer in tmux](/documentation/help/howtos/tmux/tmux-scrollback-buffer/).
 
 ## A Small tmux.conf for Phone Use

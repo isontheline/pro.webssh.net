@@ -1110,6 +1110,9 @@ const TerminalHelper = {
         // tracking or the alternate buffer), so this is inert for normal scrollback.
         TerminalHelper.changeTouchMode('scroll');
 
+        // #1726 : direction of that forwarding, chosen in the app settings :
+        TouchHelper.naturalScrolling = terminalSettings.naturalTouchScrolling === true;
+
         // Notify that all components are now ready :
         JS2IOS.calliOSFunction('notifyTerminalReady');
     },
@@ -1507,6 +1510,7 @@ const TerminalHelper = {
             handedness: 'right',
             inlineImagesStrategy: 'enabled',
             isMacOS: false,
+            naturalTouchScrolling: false,
             openLinksStrategy: 'disabled',
             passwordPromptHintEnabled: false,
             passwordPromptDetectionScope: 'enabled',
@@ -1541,6 +1545,11 @@ const TerminalHelper = {
 
         if (fragment.reverseWraparound) {
             terminalSettings.reverseWraparound = fragment.reverseWraparound;
+        }
+
+        // #1726 : finger scroll direction of the touch -> wheel forwarder :
+        if (fragment.naturalTouchScrolling === true || fragment.naturalTouchScrolling === 'true') {
+            terminalSettings.naturalTouchScrolling = true;
         }
 
         if (fragment.operatingSystem && fragment.operatingSystem == 'macOS') {
@@ -1899,6 +1908,8 @@ const TouchHelper = {
     _scrollEmitted: false,  // we have started forwarding (>= 1 line scrolled)
     _scrollLastY: 0,
     _scrollAccum: 0,
+    // #1726 : set from the `naturalTouchScrolling` terminal setting (off by default).
+    naturalScrolling: false,
 
     // Decide whether the current gesture should be forwarded to the host.
     // We only forward when native viewport scrolling wouldn't reach the server :
@@ -1967,7 +1978,7 @@ const TouchHelper = {
 
                 const touch = event.touches[0];
 
-                // Direct manipulation : the content follows the finger.
+                // dy > 0 : the finger moves down.
                 const dy = touch.clientY - TouchHelper._scrollLastY;
                 TouchHelper._scrollLastY = touch.clientY;
                 TouchHelper._scrollAccum += dy;
@@ -1977,8 +1988,12 @@ const TouchHelper = {
 
                 while (Math.abs(TouchHelper._scrollAccum) >= step) {
                     const dir = TouchHelper._scrollAccum > 0 ? 1 : -1;
+                    // #1726 : historical direction = finger down sends wheel down
+                    // (later content). Natural = the content follows the finger,
+                    // as everywhere else in iOS : finger down sends wheel up.
+                    const wheelDir = TouchHelper.naturalScrolling ? -dir : dir;
                     const wheel = new WheelEvent('wheel', {
-                        deltaY: dir * step, // pixel mode (deltaMode 0) : WebKit ignores deltaMode in ctor
+                        deltaY: wheelDir * step, // pixel mode (deltaMode 0) : WebKit ignores deltaMode in ctor
                         deltaX: 0,
                         bubbles: true,
                         cancelable: true,
