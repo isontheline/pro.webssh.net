@@ -80,6 +80,7 @@ To make a run fail yourself, add **Stop with an error** on the branch that means
 | Triggers | Manual run, Terminal selection |
 | SSH | Run a command |
 | Remote Files | Read a remote file, Write a remote file, List a remote folder |
+| Terminal | Open sessions |
 | Tools | HTTP request, DNS lookup, Check a certificate, Check a port, Ping, Whois, Check e-mail setup, Calculate a subnet, Read a cron expression, Addresses of this device, Generate a password, Share a secret, Wake-on-LAN |
 | Transform | Set fields, Parse (JSON, lines, CSV), Ask an AI, Baker operation, Baker recipe |
 | Code | JavaScript |
@@ -114,6 +115,11 @@ Helpers: `optional(...)` gives nothing instead of an error when the field does n
     A value inserted in an SSH command is quoted for the shell, so that a file name with a space or a `;` cannot change the command. `raw(...)` lifts that protection: use it only for a value you wrote yourself.
 
 A `{{` that is not followed by `$` is left alone: Docker and Jinja templates in your commands are not touched.
+
+### Open sessions
+*Open sessions* sends out one item per terminal you have open in WebSSH: `name`, `title` (what its tab shows), `host`, `group`, `tags`, `type` (ssh, mosh, telnet…) and `connected`. Choose **All open sessions**, or **Those of some hosts** to keep the terminals of chosen hosts, of a group or of a tag. With no terminal open, it sends out nothing and the nodes after it are skipped.
+
+When the terminal is on a saved SSH host, its item carries that host: a node that follows can run on **Host of each item**. Such a node still opens its own connection: nothing is typed in the terminal.
 
 ### Ask an AI
 *Ask an AI* gives a text of each item to a language model of the system and adds its answer to the item. You write **what to ask**, choose the **text to read** (the field `text` by default), and the shape of the **answer**:
