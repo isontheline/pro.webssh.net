@@ -539,6 +539,20 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#open-sessions" class="md-nav__link">
+    Open sessions
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#send-a-command" class="md-nav__link">
+    Send a command
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#ask-an-ai" class="md-nav__link">
     Ask an AI
   </a>
@@ -4368,6 +4382,20 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#open-sessions" class="md-nav__link">
+    Open sessions
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#send-a-command" class="md-nav__link">
+    Send a command
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#ask-an-ai" class="md-nav__link">
     Ask an AI
   </a>
@@ -4614,6 +4642,10 @@
 <td>Read a remote file, Write a remote file, List a remote folder</td>
 </tr>
 <tr>
+<td>Terminal</td>
+<td>Open sessions, Send a command</td>
+</tr>
+<tr>
 <td>Tools</td>
 <td>HTTP request, DNS lookup, Check a certificate, Check a port, Ping, Whois, Check e-mail setup, Calculate a subnet, Read a cron expression, Addresses of this device, Generate a password, Share a secret, Wake-on-LAN</td>
 </tr>
@@ -4685,6 +4717,17 @@
 <p>A value inserted in an SSH command is quoted for the shell, so that a file name with a space or a <code>;</code> cannot change the command. <code>raw(...)</code> lifts that protection: use it only for a value you wrote yourself.</p>
 </details>
 <p>A <code>{{</code> that is not followed by <code>$</code> is left alone: Docker and Jinja templates in your commands are not touched.</p>
+<h3 id="open-sessions">Open sessions</h3>
+<p><em>Open sessions</em> sends out one item per terminal you have open in WebSSH: <code>name</code>, <code>title</code> (what its tab shows), <code>host</code>, <code>group</code>, <code>tags</code>, <code>type</code> (ssh, mosh, telnet…) and <code>connected</code>. Choose <strong>All open sessions</strong>, or <strong>Those of some hosts</strong> to keep the terminals of chosen hosts, of a group or of a tag. With no terminal open, it sends out nothing and the nodes after it are skipped.</p>
+<p>When the terminal is on a saved SSH host, its item carries that host: a node that follows can run on <strong>Host of each item</strong>. Such a node still opens its own connection: nothing is typed in the terminal.</p>
+<h3 id="send-a-command">Send a command</h3>
+<p><em>Send a command</em> works in terminals you already have open, where <em>Run a command</em> opens a connection of its own. It has two modes:</p>
+<ul>
+<li><strong>In the terminal</strong>: the text is typed there, as you would. It shows on screen and goes to whatever is running in that terminal: a shell, but also an editor or a password prompt, so make sure the terminal is waiting for a command. With <strong>Press Return</strong> off, the text is left on the line for you to check and run. Nothing comes back to the workflow; to read what was printed, add a <em>Wait</em> node after it.</li>
+<li><strong>In the background</strong>: the command runs on the connection of the session, with nothing on screen, and the node gives its output (<code>text</code>) and exit status (<code>exitCode</code>), like <em>Run a command</em>. It needs no saved password or key, since the session is already open. SSH sessions only, not through a jump host, and no command that asks a question.</li>
+</ul>
+<p><strong>Sessions</strong> says which terminals: the <strong>session of each item</strong> (put <em>Open sessions</em> before), the <strong>session the run came from</strong> (the terminal where you selected the text that started the workflow), <strong>all open sessions</strong>, or <strong>those of some hosts</strong>. When no open terminal fits, the node fails.</p>
+<p>The values of the references are protected for the shell, as in <em>Run a command</em>.</p>
 <h3 id="ask-an-ai">Ask an AI</h3>
 <p><em>Ask an AI</em> gives a text of each item to a language model of the system and adds its answer to the item. You write <strong>what to ask</strong>, choose the <strong>text to read</strong> (the field <code>text</code> by default), and the shape of the <strong>answer</strong>:</p>
 <ul>
@@ -4710,7 +4753,7 @@
 <li><strong>Host of each item</strong>: the server each incoming item comes from. Use it after a node that already ran on servers.</li>
 <li><strong>Session the run came from</strong>: the saved host of the terminal the workflow was started from.</li>
 </ul>
-<p>A workflow opens <strong>its own connections</strong>, a few servers at a time, and closes them when it ends: it never types in your open terminals. Jump hosts are followed. When a server asks for a password, a passphrase or a host key confirmation, the usual connection sheet is shown.</p>
+<p>A workflow opens <strong>its own connections</strong>, a few servers at a time, and closes them when it ends: these nodes never type in your open terminals. Only the nodes of the <strong>Terminal</strong> family work in them. Jump hosts are followed. When a server asks for a password, a passphrase or a host key confirmation, the usual connection sheet is shown.</p>
 <h2 id="run-a-workflow">Run a workflow</h2>
 <p>The <strong>Run</strong> button of the editor starts the workflow. When it has several triggers, or when its trigger asks for values, a sheet asks first. To start from one trigger without being asked which, choose <strong>Run from this trigger</strong> in the menu of that trigger (long press or right click), or in its settings.</p>
 <p>On the canvas, the run is read on the nodes:</p>
@@ -4744,7 +4787,7 @@
 <p>A workflow can run commands on your servers, so WebSSH keeps track of where it comes from, <strong>per device</strong>:</p>
 <ul>
 <li>a workflow you made or changed on a device is trusted on that device;</li>
-<li>a workflow that arrived through iCloud or from a file is not: its first run shows <strong>Check before running</strong>, the list of what it does outside its own data (the commands, the files, the hosts), and waits for your agreement.</li>
+<li>a workflow that arrived through iCloud or from a file is not: its first run shows <strong>Check before running</strong>, the list of what it does outside its own data (the commands, the files, the hosts, what it types or runs in your open terminals), and waits for your agreement.</li>
 </ul>
 <h2 id="secrets">Secrets</h2>
 <p>Tokens and passwords used by a node (the token of an HTTP request, for instance) are stored in the <strong>Keychain</strong> of the device, never in the workflow. They are masked wherever a run is shown, and so are the passwords a workflow generates.</p>
@@ -4793,7 +4836,7 @@
   <small>
     
       Last update:
-      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date">December 1, 2026</span>
+      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date">December 2, 2026</span>
       
     
   </small>
