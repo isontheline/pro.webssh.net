@@ -14,7 +14,7 @@ description: "Need help with WebSSH? Report a bug, share an idea or ask a questi
 
     Have a nice day :sunny:
 
-!!! bug "WebSSH v33 - Codename Ladybug :lady_beetle:"
+!!! bug "WebSSH v34 - Codename Owl :owl:"
     If you encounter any catastrophic bug :bug:, it's time to submit a [bug report](https://github.com/isontheline/pro.webssh.net/issues/new?assignees=&labels=&template=bug_report.md&title=) for the upcoming milestone.
-    You can also learn about features [added / changed / removed](/documentation/changelog/33/) inside the next version of WebSSH.
+    You can also learn about features [added / changed / removed](/documentation/changelog/34/) inside the next version of WebSSH.
     Of course you can [Enroll to Beta Releases](/documentation/becoming-external-tester/) in order to reach the stars :sparkles:
