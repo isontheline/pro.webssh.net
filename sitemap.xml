@@ -302,131 +302,6 @@
   
   
   <url>
-    <loc>https://webssh.net/documentation/changelog/25/</loc>
-
-    
-    <lastmod>2024-04-07T14:51:32+00:00</lastmod>
-
-      
-      
-      
-        
-        
-        
-        
-        
-        
-        
-
-        
-          <changefreq>yearly</changefreq>
-        
-      
-    
-  </url>
-  
-  
-  <url>
-    <loc>https://webssh.net/documentation/changelog/26/</loc>
-
-    
-    <lastmod>2024-06-30T15:49:13+00:00</lastmod>
-
-      
-      
-      
-        
-        
-        
-        
-        
-        
-        
-
-        
-          <changefreq>yearly</changefreq>
-        
-      
-    
-  </url>
-  
-  
-  <url>
-    <loc>https://webssh.net/documentation/changelog/27/</loc>
-
-    
-    <lastmod>2024-11-10T21:11:57+00:00</lastmod>
-
-      
-      
-      
-        
-        
-        
-        
-        
-        
-        
-
-        
-          <changefreq>yearly</changefreq>
-        
-      
-    
-  </url>
-  
-  
-  <url>
-    <loc>https://webssh.net/documentation/changelog/28/</loc>
-
-    
-    <lastmod>2025-01-28T20:38:35+00:00</lastmod>
-
-      
-      
-      
-        
-        
-        
-        
-        
-        
-        
-
-        
-          <changefreq>yearly</changefreq>
-        
-      
-    
-  </url>
-  
-  
-  <url>
-    <loc>https://webssh.net/documentation/changelog/29/</loc>
-
-    
-    <lastmod>2025-09-10T19:05:28+00:00</lastmod>
-
-      
-      
-      
-        
-        
-        
-        
-        
-        
-        
-
-        
-          <changefreq>yearly</changefreq>
-        
-      
-    
-  </url>
-  
-  
-  <url>
     <loc>https://webssh.net/documentation/changelog/30/</loc>
 
     
@@ -795,6 +670,131 @@
 
         
           <changefreq>yearly</changefreq>
+        
+      
+    
+  </url>
+  
+  
+  <url>
+    <loc>https://webssh.net/documentation/changelog/history/25/</loc>
+
+    
+    <lastmod>2026-12-05T16:22:02+00:00</lastmod>
+
+      
+      
+      
+        
+        
+        
+        
+        
+        
+        
+
+        
+          <changefreq>daily</changefreq>
+        
+      
+    
+  </url>
+  
+  
+  <url>
+    <loc>https://webssh.net/documentation/changelog/history/26/</loc>
+
+    
+    <lastmod>2026-12-05T16:22:02+00:00</lastmod>
+
+      
+      
+      
+        
+        
+        
+        
+        
+        
+        
+
+        
+          <changefreq>daily</changefreq>
+        
+      
+    
+  </url>
+  
+  
+  <url>
+    <loc>https://webssh.net/documentation/changelog/history/27/</loc>
+
+    
+    <lastmod>2026-12-05T16:22:02+00:00</lastmod>
+
+      
+      
+      
+        
+        
+        
+        
+        
+        
+        
+
+        
+          <changefreq>daily</changefreq>
+        
+      
+    
+  </url>
+  
+  
+  <url>
+    <loc>https://webssh.net/documentation/changelog/history/28/</loc>
+
+    
+    <lastmod>2026-12-05T16:22:02+00:00</lastmod>
+
+      
+      
+      
+        
+        
+        
+        
+        
+        
+        
+
+        
+          <changefreq>daily</changefreq>
+        
+      
+    
+  </url>
+  
+  
+  <url>
+    <loc>https://webssh.net/documentation/changelog/history/29/</loc>
+
+    
+    <lastmod>2026-12-05T16:22:02+00:00</lastmod>
+
+      
+      
+      
+        
+        
+        
+        
+        
+        
+        
+
+        
+          <changefreq>daily</changefreq>
         
       
     
