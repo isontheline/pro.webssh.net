@@ -14,8 +14,13 @@ title: "Terrapin Attack"
 
 In order to protect WebSSH users against Terrapin Attack flaw, weak algorithms have been disabled by default. Review the [Supported Algorithms](/documentation/help/SSH/supported-algorithms/) to check which algorithms are supported and enabled by default.
 
+## (Re)Enable algorithms from the app
+Since WebSSH 34.0 you can enable a single algorithm, or choose a wider policy, from the app : WebSSH Settings > Security > Algorithms for every connection, or the Security options of a connection for that connection only. See [Unable to agree upon client-to-server Error](/documentation/help/SSH/unable-to-agree-upon-client-to-server/).
+
+`chacha20-poly1305@openssh.com` and the `-cbc` ciphers are only offered by the Allow All policy, or when you switch them on yourself.
+
 ## (Re)Enable ETM MAC and ChaCha20 algorithms
-If you need to re-enable ETM MAC and ChaCha20 algorithms again (eg in case your server only accepts some ETM MAC algorithms), you can do it by adding the following lines to your [SSH Config File](/documentation/help/SSH/ssh-config-file/) :
+If you need to re-enable ETM MAC and ChaCha20 algorithms again (eg in case your server only accepts some ETM MAC algorithms), you can also do it by adding the following lines to your [SSH Config File](/documentation/help/SSH/ssh-config-file/) :
 
 ```bash
 Host *

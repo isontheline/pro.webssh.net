@@ -1,11 +1,25 @@
 ---
 title: "Supported Algorithms"
-description: "Ciphers, host key algorithms, key exchange algorithms and MACs supported by WebSSH, and how to enable or disable them from your SSH config file."
+description: "Ciphers, host key algorithms, key exchange algorithms and MACs supported by WebSSH, what each algorithms policy offers, and how to enable or disable them from the app or your SSH config file."
 ---
 
 # Supported Algorithms
+WebSSH offers a server the algorithms of a **policy**. The tables below show what each of the three policies offers :
+
+- **Strict** (default) : only the algorithms considered secure today.
+- **Compatible** : adds algorithms still common on routers and embedded devices.
+- **Allow All** : also adds the weak algorithms, for old devices.
+
+??? tip "Choosing a policy, or one algorithm, from the app"
+    Since WebSSH 34.0 the policy and every algorithm can be set from the app, without an `ssh_config` file :
+
+    - for every connection : WebSSH Settings > Security > Algorithms
+    - for one connection : edit the connection, then Security > Algorithms
+
+    Choose a policy at the top of the screen, or switch a single algorithm on or off below it. See [Unable to agree upon client-to-server Error](/documentation/help/SSH/unable-to-agree-upon-client-to-server/) for the details.
+
 ??? tip "SSH Config Tips"
-    You can enable or disable algorithms using the `Ciphers`, `HostKeyAlgorithms`, `KexAlgorithms` and `MACs` keywords in your [ssh_config](/documentation/help/SSH/ssh-config-file/) file.
+    You can enable or disable algorithms using the `Ciphers`, `HostKeyAlgorithms`, `KexAlgorithms` and `MACs` keywords in your [ssh_config](/documentation/help/SSH/ssh-config-file/) file. They apply on top of the policy and of what was chosen in the app.
 
     For example, to enable the `ecdh-sha2-nistp521` key exchange algorithm, you can add the following line to your `ssh_config` file :
     ```ssh_config
@@ -30,20 +44,20 @@ description: "Ciphers, host key algorithms, key exchange algorithms and MACs sup
     Write the `+` or `-` character only once, at the very beginning of the list : it applies to every algorithm of the list (`MACs +hmac-sha1,hmac-sha1-96`). Algorithm names must be written exactly as in the tables below.
 
 ## Ciphers
-| Algorithm                        | Default Status |
-|-----------------------------------|----------------|
-| chacha20-poly1305@openssh.com     | ❌             |
-| aes128-ctr                        | ✅             |
-| aes256-ctr                        | ✅             |
-| aes192-ctr                        | ❌             |
-| aes128-cbc                        | ❌             |
-| aes256-cbc                        | ❌             |
-| aes192-cbc                        | ❌             |
-| aes128-gcm@openssh.com            | ✅             |
-| aes256-gcm@openssh.com            | ✅             |
-| twofish256-cbc                    | ❌             |
-| twofish128-cbc                    | ❌             |
-| blowfish-cbc                      | ❌             |
+| Algorithm                       | Strict (default) | Compatible | Allow All |
+|---------------------------------|------------------|------------|-----------|
+| chacha20-poly1305@openssh.com   | ❌               | ❌         | ✅        |
+| aes128-ctr                      | ✅               | ✅         | ✅        |
+| aes256-ctr                      | ✅               | ✅         | ✅        |
+| aes192-ctr                      | ❌               | ✅         | ✅        |
+| aes128-cbc                      | ❌               | ❌         | ✅        |
+| aes256-cbc                      | ❌               | ❌         | ✅        |
+| aes192-cbc                      | ❌               | ❌         | ✅        |
+| aes128-gcm@openssh.com          | ✅               | ✅         | ✅        |
+| aes256-gcm@openssh.com          | ✅               | ✅         | ✅        |
+| twofish256-cbc                  | ❌               | ❌         | ✅        |
+| twofish128-cbc                  | ❌               | ❌         | ✅        |
+| blowfish-cbc                    | ❌               | ❌         | ✅        |
 
 ??? tip "Need to enable one or more ciphers?"
     You can enable or disable ciphers using the `Ciphers` keyword in your [ssh_config](/documentation/help/SSH/ssh-config-file/) file.
@@ -67,16 +81,16 @@ description: "Ciphers, host key algorithms, key exchange algorithms and MACs sup
     ```
 
 ## HostKeyAlgorithms
-| Algorithm                        | Default Status |
-|----------------------------------|----------------|
-| ecdsa-sha2-nistp256              | ❌             |
-| ecdsa-sha2-nistp384              | ❌             |
-| ecdsa-sha2-nistp521              | ❌             |
-| ssh-ed25519                      | ✅             |
-| rsa-sha2-256                     | ✅             |
-| rsa-sha2-512                     | ✅             |
-| ssh-rsa                          | ❌             |
-| ssh-dss                          | ❌             |
+| Algorithm             | Strict (default) | Compatible | Allow All |
+|-----------------------|------------------|------------|-----------|
+| ecdsa-sha2-nistp256   | ❌               | ✅         | ✅        |
+| ecdsa-sha2-nistp384   | ❌               | ✅         | ✅        |
+| ecdsa-sha2-nistp521   | ❌               | ✅         | ✅        |
+| ssh-ed25519           | ✅               | ✅         | ✅        |
+| rsa-sha2-256          | ✅               | ✅         | ✅        |
+| rsa-sha2-512          | ✅               | ✅         | ✅        |
+| ssh-rsa               | ❌               | ❌         | ✅        |
+| ssh-dss               | ❌               | ❌         | ✅        |
 
 ??? tip "Need to enable one or more host key algorithms?"
     You can enable or disable host key algorithms using the `HostKeyAlgorithms` keyword in your [ssh_config](/documentation/help/SSH/ssh-config-file/) file.
@@ -100,20 +114,21 @@ description: "Ciphers, host key algorithms, key exchange algorithms and MACs sup
     ```
 
 ## KexAlgorithms
-| Algorithm                           | Default Status |
-|-------------------------------------|----------------|
-| curve25519-sha256                   | ✅             |
-| curve25519-sha256@libssh.org        | ✅             |
-| ecdh-sha2-nistp256                  | ❌             |
-| ecdh-sha2-nistp384                  | ❌             |
-| ecdh-sha2-nistp521                  | ❌             |
-| diffie-hellman-group14-sha256       | ❌             |
-| diffie-hellman-group16-sha512       | ✅             |
-| diffie-hellman-group18-sha512       | ✅             |
-| diffie-hellman-group-exchange-sha256| ✅             |
-| diffie-hellman-group1-sha1          | ❌             |
-| diffie-hellman-group14-sha1         | ❌             |
-| diffie-hellman-group-exchange-sha1  | ❌             |
+| Algorithm                              | Strict (default) | Compatible | Allow All |
+|----------------------------------------|------------------|------------|-----------|
+| mlkem768x25519-sha256 [^next]          | ✅               | ✅         | ✅        |
+| curve25519-sha256                      | ✅               | ✅         | ✅        |
+| curve25519-sha256@libssh.org           | ✅               | ✅         | ✅        |
+| ecdh-sha2-nistp256                     | ❌               | ✅         | ✅        |
+| ecdh-sha2-nistp384                     | ❌               | ✅         | ✅        |
+| ecdh-sha2-nistp521                     | ❌               | ✅         | ✅        |
+| diffie-hellman-group14-sha256          | ❌               | ✅         | ✅        |
+| diffie-hellman-group16-sha512          | ✅               | ✅         | ✅        |
+| diffie-hellman-group18-sha512          | ✅               | ✅         | ✅        |
+| diffie-hellman-group-exchange-sha256   | ✅               | ✅         | ✅        |
+| diffie-hellman-group1-sha1             | ❌               | ❌         | ✅        |
+| diffie-hellman-group14-sha1            | ❌               | ❌         | ✅        |
+| diffie-hellman-group-exchange-sha1     | ❌               | ❌         | ✅        |
 
 ??? tip "Need to enable one or more key exchange algorithms?"
     You can enable or disable key exchange algorithms using the `KexAlgorithms` keyword in your [ssh_config](/documentation/help/SSH/ssh-config-file/) file.
@@ -137,17 +152,17 @@ description: "Ciphers, host key algorithms, key exchange algorithms and MACs sup
     ```
 
 ## MACs
-| Algorithm                        | Default Status |
-|----------------------------------|----------------|
-| hmac-sha2-256                    | ❌             |
-| hmac-sha2-512                    | ❌             |
-| hmac-sha2-256-etm@openssh.com     | ✅             |
-| hmac-sha2-512-etm@openssh.com     | ✅             |
-| hmac-sha1-etm@openssh.com         | ❌             |
-| hmac-sha1                         | ❌             |
-| hmac-ripemd160                    | ❌             |
-| hmac-sha1-96                      | ❌             |
-| hmac-md5                          | ❌             |
+| Algorithm                       | Strict (default) | Compatible | Allow All |
+|---------------------------------|------------------|------------|-----------|
+| hmac-sha2-256                   | ❌               | ✅         | ✅        |
+| hmac-sha2-512                   | ❌               | ✅         | ✅        |
+| hmac-sha2-256-etm@openssh.com   | ✅               | ✅         | ✅        |
+| hmac-sha2-512-etm@openssh.com   | ✅               | ✅         | ✅        |
+| hmac-sha1-etm@openssh.com       | ❌               | ❌         | ✅        |
+| hmac-sha1                       | ❌               | ❌         | ✅        |
+| hmac-ripemd160                  | ❌               | ❌         | ✅        |
+| hmac-sha1-96                    | ❌               | ❌         | ✅        |
+| hmac-md5                        | ❌               | ❌         | ✅        |
 
 ??? tip "Need to enable one or more MAC algorithms?"
     You can enable or disable MAC algorithms using the `MACs` keyword in your [ssh_config](/documentation/help/SSH/ssh-config-file/) file.
@@ -169,4 +184,5 @@ description: "Ciphers, host key algorithms, key exchange algorithms and MACs sup
     Host *
         MACs hmac-sha2-256,hmac-sha2-512
     ```
-    
+
+[^next]: Offered by the Next SSH engine only.
