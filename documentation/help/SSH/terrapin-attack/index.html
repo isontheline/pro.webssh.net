@@ -1614,6 +1614,13 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#reenable-algorithms-from-the-app" class="md-nav__link">
+    (Re)Enable algorithms from the app
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#reenable-etm-mac-and-chacha20-algorithms" class="md-nav__link">
     (Re)Enable ETM MAC and ChaCha20 algorithms
   </a>
@@ -4254,6 +4261,13 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#reenable-algorithms-from-the-app" class="md-nav__link">
+    (Re)Enable algorithms from the app
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#reenable-etm-mac-and-chacha20-algorithms" class="md-nav__link">
     (Re)Enable ETM MAC and ChaCha20 algorithms
   </a>
@@ -4297,8 +4311,11 @@
 <p>When WebSSH connects to your server, it uses the latest security algorithms to ensure the best security between your device and your server. In order to protect you against security flaws, like Terrapin Attack, weak algorithms have been disabled by default. If your server only accepts some of these weak algorithms, you may not be able to connect to your server anymore.</p>
 </details>
 <p>In order to protect WebSSH users against Terrapin Attack flaw, weak algorithms have been disabled by default. Review the <a href="/documentation/help/SSH/supported-algorithms/">Supported Algorithms</a> to check which algorithms are supported and enabled by default.</p>
+<h2 id="reenable-algorithms-from-the-app">(Re)Enable algorithms from the app</h2>
+<p>Since WebSSH 34.0 you can enable a single algorithm, or choose a wider policy, from the app : WebSSH Settings &gt; Security &gt; Algorithms for every connection, or the Security options of a connection for that connection only. See <a href="/documentation/help/SSH/unable-to-agree-upon-client-to-server/">Unable to agree upon client-to-server Error</a>.</p>
+<p><code>chacha20-poly1305@openssh.com</code> and the <code>-cbc</code> ciphers are only offered by the Allow All policy, or when you switch them on yourself.</p>
 <h2 id="reenable-etm-mac-and-chacha20-algorithms">(Re)Enable ETM MAC and ChaCha20 algorithms</h2>
-<p>If you need to re-enable ETM MAC and ChaCha20 algorithms again (eg in case your server only accepts some ETM MAC algorithms), you can do it by adding the following lines to your <a href="/documentation/help/SSH/ssh-config-file/">SSH Config File</a> :</p>
+<p>If you need to re-enable ETM MAC and ChaCha20 algorithms again (eg in case your server only accepts some ETM MAC algorithms), you can also do it by adding the following lines to your <a href="/documentation/help/SSH/ssh-config-file/">SSH Config File</a> :</p>
 <div class="highlight"><pre><span></span><code>Host<span class="w"> </span>*
 <span class="w">    </span>Ciphers<span class="w"> </span>+chacha20-poly1305@openssh.com
 <span class="w">    </span>MACs<span class="w"> </span>+hmac-sha1-etm@openssh.com
@@ -4321,7 +4338,7 @@
   <small>
     
       Last update:
-      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date">October 13, 2024</span>
+      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date">December 6, 2026</span>
       
     
   </small>

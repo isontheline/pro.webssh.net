@@ -1633,15 +1633,29 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#reenable-weak-algortihms" class="md-nav__link">
-    (Re)Enable Weak Algortihms
+  <a href="#choose-an-algorithms-policy" class="md-nav__link">
+    Choose an algorithms policy
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#allow-weak-algorithms-for-one-connection-only" class="md-nav__link">
-    Allow Weak Algorithms for one connection only
+  <a href="#enable-or-disable-a-single-algorithm" class="md-nav__link">
+    Enable or disable a single algorithm
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#one-connection-only" class="md-nav__link">
+    One connection only
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#when-the-connection-fails" class="md-nav__link">
+    When the connection fails
   </a>
   
 </li>
@@ -4259,15 +4273,29 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#reenable-weak-algortihms" class="md-nav__link">
-    (Re)Enable Weak Algortihms
+  <a href="#choose-an-algorithms-policy" class="md-nav__link">
+    Choose an algorithms policy
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#allow-weak-algorithms-for-one-connection-only" class="md-nav__link">
-    Allow Weak Algorithms for one connection only
+  <a href="#enable-or-disable-a-single-algorithm" class="md-nav__link">
+    Enable or disable a single algorithm
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#one-connection-only" class="md-nav__link">
+    One connection only
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#when-the-connection-fails" class="md-nav__link">
+    When the connection fails
   </a>
   
 </li>
@@ -4292,38 +4320,90 @@
 <p>When WebSSH connects to your server, it utilizes the latest security algorithms to establish a secure connection between your device and the server. This ensures that your data is protected using advanced, reliable protocols designed to safeguard your information.</p>
 <p>To further enhance security, WebSSH has disabled older, less secure algorithms by default. This change protects users from potential vulnerabilities and known security flaws, such as the Terrapin Attack, which could compromise connection integrity if weak algorithms are used.</p>
 <p>If your server only supports some of these outdated or weak algorithms, you may experience connectivity issues when trying to establish a connection with WebSSH. In such cases, updating your server’s accepted algorithms is recommended to ensure compatibility and maintain a secure link with WebSSH.</p>
-<h2 id="reenable-weak-algortihms">(Re)Enable Weak Algortihms</h2>
-<p>In versions prior to WebSSH 27.10, updating your ssh_config file was necessary to regain access to your server if it required weak algorithms. With WebSSH 27.10 and later, you now have the option to (re)enable weak algorithms directly within the app settings.</p>
-<p>To enable weak algorithms, follow these steps:</p>
+<h2 id="choose-an-algorithms-policy">Choose an algorithms policy</h2>
+<p>Since WebSSH 34.0, what WebSSH offers a server is decided by a <strong>policy</strong>, which you choose from the app :</p>
 <ol>
 <li>Open WebSSH Settings</li>
 <li>Navigate to Security</li>
-<li>Select Weak Algorithms Strategy</li>
-<li>Choose Allow Weak Algorithms</li>
+<li>Select Algorithms</li>
+<li>Under Policy, choose one of the three policies</li>
 </ol>
-<p>After enabling this setting, you’ll be able to connect to your servers as before. However, keep in mind that this option reduces connection security, as weak algorithms are being used to establish the connection.</p>
-<h2 id="allow-weak-algorithms-for-one-connection-only">Allow Weak Algorithms for one connection only</h2>
-<p>Since WebSSH 33.6 you can keep the app setting on Exclude Weak Algorithms and make an exception for the servers that need it, an old switch or router for example :</p>
+<table>
+<thead>
+<tr>
+<th>Policy</th>
+<th>What it offers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Strict</strong> (default)</td>
+<td>Only the algorithms considered secure today.</td>
+</tr>
+<tr>
+<td><strong>Compatible</strong></td>
+<td>Adds algorithms still common on routers and embedded devices, such as <code>hmac-sha2-256</code>, <code>ecdh-sha2-nistp256</code> or the <code>ecdsa</code> host keys. Choose it first when a recent router or a NAS refuses the connection.</td>
+</tr>
+<tr>
+<td><strong>Allow All</strong></td>
+<td>Also adds the weak algorithms (SHA-1, MD5, CBC ciphers, <code>ssh-rsa</code>, <code>ssh-dss</code>…), for old devices.</td>
+</tr>
+</tbody>
+</table>
+<p>Each policy only adds to the one before it. The full list is in <a href="/documentation/help/SSH/supported-algorithms/">Supported Algorithms</a>.</p>
+<p>Keep in mind that the further you go from Strict, the less secure the connections that use these algorithms are.</p>
+<h2 id="enable-or-disable-a-single-algorithm">Enable or disable a single algorithm</h2>
+<p>Under the policy, the same screen lists every algorithm with a switch, grouped by family : Key Exchange, Host Key, Encryption and Message Authentication (MAC).</p>
+<p>When a server only needs one algorithm that your policy leaves out, switch that algorithm on rather than choosing a weaker policy. The policy is then shown as <strong>Custom</strong>, based on the policy you chose.</p>
+<ul>
+<li>An algorithm marked <strong>Weak</strong> is only offered by Allow All.</li>
+<li>An algorithm marked <strong>Modified</strong> was switched by hand.</li>
+<li>At least one algorithm stays enabled in each family.</li>
+<li>Choosing a policy again replaces the changes made by hand.</li>
+</ul>
+<h2 id="one-connection-only">One connection only</h2>
+<p>You can keep the app on Strict and make an exception for the servers that need it, an old switch or a router for example :</p>
 <ol>
 <li>Edit the connection</li>
 <li>In the SSH section, tap Security</li>
-<li>Under Weak Algorithms, choose Allow Weak Algorithms</li>
+<li>Select Algorithms</li>
+<li>Choose a policy, or switch a single algorithm on or off</li>
 <li>Save</li>
 </ol>
-<p>The three choices are :</p>
+<p>On a connection the policy has one more choice :</p>
 <ul>
-<li><strong>Inherit from WebSSH settings</strong> (default) : the connection follows Weak Algorithms Strategy.</li>
-<li><strong>Exclude Weak Algorithms</strong> : never for this connection, even when the app setting allows them.</li>
-<li><strong>Allow Weak Algorithms</strong> : for this connection only.</li>
+<li><strong>Inherit from WebSSH settings</strong> (default) : the connection follows the policy of the app, with the algorithms you changed there.</li>
+<li><strong>Strict</strong>, <strong>Compatible</strong>, <strong>Allow All</strong> : that policy, for this connection only, whatever the app says.</li>
 </ul>
 <p>The same can be written in your <a href="/documentation/help/SSH/ssh-config-file/">SSH Config File</a>, for every connection whose name matches the <code>Host</code> pattern :</p>
 <div class="highlight"><pre><span></span><code>Host cisco-*
     #!WeakAlgorithms allow
+
+Host router-*
+    #!WeakAlgorithms compatible
 </code></pre></div>
-<p>When the three disagree, the SSH Config File wins over the connection, which wins over the app setting. The <code>Ciphers</code>, <code>HostKeyAlgorithms</code>, <code>KexAlgorithms</code> and <code>MACs</code> keywords still apply on top : see <a href="/documentation/help/SSH/supported-algorithms/">Supported Algorithms</a> to enable only the algorithms a server needs.</p>
+<p><code>#!WeakAlgorithms</code> accepts <code>exclude</code> (Strict), <code>compatible</code> and <code>allow</code> (Allow All).</p>
+<p>When they disagree, the SSH Config File wins over the connection, which wins over the app setting. The <code>Ciphers</code>, <code>HostKeyAlgorithms</code>, <code>KexAlgorithms</code> and <code>MACs</code> keywords still apply on top of everything else.</p>
+<h2 id="when-the-connection-fails">When the connection fails</h2>
+<p>WebSSH tells you which of the two cases you are in :</p>
+<ul>
+<li><em>This server only offers algorithms that this connection excludes</em>, followed by their names : enable one of them under Algorithms, in the security options of the connection, or choose the Compatible policy.</li>
+<li><em>This server and the Next engine have no algorithm in common</em> : the server needs an algorithm the Next SSH engine does not have. Choose <strong>Use Legacy for This Connection</strong>.</li>
+</ul>
+<details class="info">
+<summary>Before WebSSH 34.0</summary>
+<ul>
+<li>From WebSSH 27.10 to 33.6, the app setting was named <strong>Weak Algorithms Strategy</strong>, with two choices : Exclude Weak Algorithms (now Strict) and Allow Weak Algorithms (now Allow All).</li>
+<li>WebSSH 33.6 added the same choice for one connection, on the Security screen of the connection, and the <code>#!WeakAlgorithms</code> directive.</li>
+<li>Before WebSSH 27.10, algorithms could only be enabled from the <a href="/documentation/help/SSH/ssh-config-file/">SSH Config File</a>.</li>
+</ul>
+<p>Your previous choices are kept : nothing has to be set again after the update.</p>
+</details>
 <details class="abstract">
 <summary>Related Errors</summary>
 <ul>
+<li>This server only offers algorithms that this connection excludes</li>
+<li>This server and the Next engine have no algorithm in common</li>
 <li>No matching mac algorithms supported</li>
 <li>Unable to agree upon server-to-client MAC algorithm</li>
 <li>Failed to read KEX init response</li>
@@ -4336,7 +4416,7 @@
   <small>
     
       Last update:
-      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date">December 2, 2026</span>
+      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date">December 6, 2026</span>
       
     
   </small>

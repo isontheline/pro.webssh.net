@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Ciphers, host key algorithms, key exchange algorithms and MACs supported by WebSSH, and how to enable or disable them from your SSH config file.">
+        <meta name="description" content="Ciphers, host key algorithms, key exchange algorithms and MACs supported by WebSSH, what each algorithms policy offers, and how to enable or disable them from the app or your SSH config file.">
       
       
       
@@ -71,8 +71,8 @@
         <meta name="twitter:card" content="summary" />
         <meta name="twitter:title" content="Supported Algorithms - WebSSH" />
         
-            <meta property="og:description" content="Ciphers, host key algorithms, key exchange algorithms and MACs supported by WebSSH, and how to enable or disable them from your SSH config file." />
-            <meta name="twitter:description" content="Ciphers, host key algorithms, key exchange algorithms and MACs supported by WebSSH, and how to enable or disable them from your SSH config file." />
+            <meta property="og:description" content="Ciphers, host key algorithms, key exchange algorithms and MACs supported by WebSSH, what each algorithms policy offers, and how to enable or disable them from the app or your SSH config file." />
+            <meta name="twitter:description" content="Ciphers, host key algorithms, key exchange algorithms and MACs supported by WebSSH, what each algorithms policy offers, and how to enable or disable them from the app or your SSH config file." />
         
     
 
@@ -4317,9 +4317,24 @@
 
 
 <h1 id="supported-algorithms">Supported Algorithms</h1>
+<p>WebSSH offers a server the algorithms of a <strong>policy</strong>. The tables below show what each of the three policies offers :</p>
+<ul>
+<li><strong>Strict</strong> (default) : only the algorithms considered secure today.</li>
+<li><strong>Compatible</strong> : adds algorithms still common on routers and embedded devices.</li>
+<li><strong>Allow All</strong> : also adds the weak algorithms, for old devices.</li>
+</ul>
+<details class="tip">
+<summary>Choosing a policy, or one algorithm, from the app</summary>
+<p>Since WebSSH 34.0 the policy and every algorithm can be set from the app, without an <code>ssh_config</code> file :</p>
+<ul>
+<li>for every connection : WebSSH Settings &gt; Security &gt; Algorithms</li>
+<li>for one connection : edit the connection, then Security &gt; Algorithms</li>
+</ul>
+<p>Choose a policy at the top of the screen, or switch a single algorithm on or off below it. See <a href="/documentation/help/SSH/unable-to-agree-upon-client-to-server/">Unable to agree upon client-to-server Error</a> for the details.</p>
+</details>
 <details class="tip">
 <summary>SSH Config Tips</summary>
-<p>You can enable or disable algorithms using the <code>Ciphers</code>, <code>HostKeyAlgorithms</code>, <code>KexAlgorithms</code> and <code>MACs</code> keywords in your <a href="/documentation/help/SSH/ssh-config-file/">ssh_config</a> file.</p>
+<p>You can enable or disable algorithms using the <code>Ciphers</code>, <code>HostKeyAlgorithms</code>, <code>KexAlgorithms</code> and <code>MACs</code> keywords in your <a href="/documentation/help/SSH/ssh-config-file/">ssh_config</a> file. They apply on top of the policy and of what was chosen in the app.</p>
 <p>For example, to enable the <code>ecdh-sha2-nistp521</code> key exchange algorithm, you can add the following line to your <code>ssh_config</code> file :
 <div class="highlight"><pre><span></span><code>Host *
     KexAlgorithms +ecdh-sha2-nistp521
@@ -4340,57 +4355,83 @@
 <thead>
 <tr>
 <th>Algorithm</th>
-<th>Default Status</th>
+<th>Strict (default)</th>
+<th>Compatible</th>
+<th>Allow All</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>chacha20-poly1305@openssh.com</td>
 <td>❌</td>
+<td>❌</td>
+<td>✅</td>
 </tr>
 <tr>
 <td>aes128-ctr</td>
+<td>✅</td>
+<td>✅</td>
 <td>✅</td>
 </tr>
 <tr>
 <td>aes256-ctr</td>
 <td>✅</td>
+<td>✅</td>
+<td>✅</td>
 </tr>
 <tr>
 <td>aes192-ctr</td>
 <td>❌</td>
+<td>✅</td>
+<td>✅</td>
 </tr>
 <tr>
 <td>aes128-cbc</td>
 <td>❌</td>
+<td>❌</td>
+<td>✅</td>
 </tr>
 <tr>
 <td>aes256-cbc</td>
 <td>❌</td>
+<td>❌</td>
+<td>✅</td>
 </tr>
 <tr>
 <td>aes192-cbc</td>
 <td>❌</td>
+<td>❌</td>
+<td>✅</td>
 </tr>
 <tr>
 <td>aes128-gcm@openssh.com</td>
+<td>✅</td>
+<td>✅</td>
 <td>✅</td>
 </tr>
 <tr>
 <td>aes256-gcm@openssh.com</td>
 <td>✅</td>
+<td>✅</td>
+<td>✅</td>
 </tr>
 <tr>
 <td>twofish256-cbc</td>
 <td>❌</td>
+<td>❌</td>
+<td>✅</td>
 </tr>
 <tr>
 <td>twofish128-cbc</td>
 <td>❌</td>
+<td>❌</td>
+<td>✅</td>
 </tr>
 <tr>
 <td>blowfish-cbc</td>
 <td>❌</td>
+<td>❌</td>
+<td>✅</td>
 </tr>
 </tbody>
 </table>
@@ -4415,41 +4456,59 @@
 <thead>
 <tr>
 <th>Algorithm</th>
-<th>Default Status</th>
+<th>Strict (default)</th>
+<th>Compatible</th>
+<th>Allow All</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>ecdsa-sha2-nistp256</td>
 <td>❌</td>
+<td>✅</td>
+<td>✅</td>
 </tr>
 <tr>
 <td>ecdsa-sha2-nistp384</td>
 <td>❌</td>
+<td>✅</td>
+<td>✅</td>
 </tr>
 <tr>
 <td>ecdsa-sha2-nistp521</td>
 <td>❌</td>
+<td>✅</td>
+<td>✅</td>
 </tr>
 <tr>
 <td>ssh-ed25519</td>
+<td>✅</td>
+<td>✅</td>
 <td>✅</td>
 </tr>
 <tr>
 <td>rsa-sha2-256</td>
 <td>✅</td>
+<td>✅</td>
+<td>✅</td>
 </tr>
 <tr>
 <td>rsa-sha2-512</td>
+<td>✅</td>
+<td>✅</td>
 <td>✅</td>
 </tr>
 <tr>
 <td>ssh-rsa</td>
 <td>❌</td>
+<td>❌</td>
+<td>✅</td>
 </tr>
 <tr>
 <td>ssh-dss</td>
 <td>❌</td>
+<td>❌</td>
+<td>✅</td>
 </tr>
 </tbody>
 </table>
@@ -4474,57 +4533,89 @@
 <thead>
 <tr>
 <th>Algorithm</th>
-<th>Default Status</th>
+<th>Strict (default)</th>
+<th>Compatible</th>
+<th>Allow All</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>mlkem768x25519-sha256 <sup id="fnref:next"><a class="footnote-ref" href="#fn:next">1</a></sup></td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
 <td>curve25519-sha256</td>
+<td>✅</td>
+<td>✅</td>
 <td>✅</td>
 </tr>
 <tr>
 <td>curve25519-sha256@libssh.org</td>
 <td>✅</td>
+<td>✅</td>
+<td>✅</td>
 </tr>
 <tr>
 <td>ecdh-sha2-nistp256</td>
 <td>❌</td>
+<td>✅</td>
+<td>✅</td>
 </tr>
 <tr>
 <td>ecdh-sha2-nistp384</td>
 <td>❌</td>
+<td>✅</td>
+<td>✅</td>
 </tr>
 <tr>
 <td>ecdh-sha2-nistp521</td>
 <td>❌</td>
+<td>✅</td>
+<td>✅</td>
 </tr>
 <tr>
 <td>diffie-hellman-group14-sha256</td>
 <td>❌</td>
+<td>✅</td>
+<td>✅</td>
 </tr>
 <tr>
 <td>diffie-hellman-group16-sha512</td>
+<td>✅</td>
+<td>✅</td>
 <td>✅</td>
 </tr>
 <tr>
 <td>diffie-hellman-group18-sha512</td>
 <td>✅</td>
+<td>✅</td>
+<td>✅</td>
 </tr>
 <tr>
 <td>diffie-hellman-group-exchange-sha256</td>
+<td>✅</td>
+<td>✅</td>
 <td>✅</td>
 </tr>
 <tr>
 <td>diffie-hellman-group1-sha1</td>
 <td>❌</td>
+<td>❌</td>
+<td>✅</td>
 </tr>
 <tr>
 <td>diffie-hellman-group14-sha1</td>
 <td>❌</td>
+<td>❌</td>
+<td>✅</td>
 </tr>
 <tr>
 <td>diffie-hellman-group-exchange-sha1</td>
 <td>❌</td>
+<td>❌</td>
+<td>✅</td>
 </tr>
 </tbody>
 </table>
@@ -4549,45 +4640,65 @@
 <thead>
 <tr>
 <th>Algorithm</th>
-<th>Default Status</th>
+<th>Strict (default)</th>
+<th>Compatible</th>
+<th>Allow All</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>hmac-sha2-256</td>
 <td>❌</td>
+<td>✅</td>
+<td>✅</td>
 </tr>
 <tr>
 <td>hmac-sha2-512</td>
 <td>❌</td>
+<td>✅</td>
+<td>✅</td>
 </tr>
 <tr>
 <td>hmac-sha2-256-etm@openssh.com</td>
+<td>✅</td>
+<td>✅</td>
 <td>✅</td>
 </tr>
 <tr>
 <td>hmac-sha2-512-etm@openssh.com</td>
 <td>✅</td>
+<td>✅</td>
+<td>✅</td>
 </tr>
 <tr>
 <td>hmac-sha1-etm@openssh.com</td>
 <td>❌</td>
+<td>❌</td>
+<td>✅</td>
 </tr>
 <tr>
 <td>hmac-sha1</td>
 <td>❌</td>
+<td>❌</td>
+<td>✅</td>
 </tr>
 <tr>
 <td>hmac-ripemd160</td>
 <td>❌</td>
+<td>❌</td>
+<td>✅</td>
 </tr>
 <tr>
 <td>hmac-sha1-96</td>
 <td>❌</td>
+<td>❌</td>
+<td>✅</td>
 </tr>
 <tr>
 <td>hmac-md5</td>
 <td>❌</td>
+<td>❌</td>
+<td>✅</td>
 </tr>
 </tbody>
 </table>
@@ -4607,13 +4718,21 @@
     MACs hmac-sha2-256,hmac-sha2-512
 </code></pre></div></p>
 </details>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:next">
+<p>Offered by the Next SSH engine only.&#160;<a class="footnote-backref" href="#fnref:next" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
+</ol>
+</div>
 
   <hr>
 <div class="md-source-file">
   <small>
     
       Last update:
-      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date">November 30, 2026</span>
+      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date">December 6, 2026</span>
       
     
   </small>
