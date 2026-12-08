@@ -89,6 +89,7 @@ WebSSH offers a server the algorithms of a **policy**. The tables below show wha
 | ssh-ed25519           | ✅               | ✅         | ✅        |
 | rsa-sha2-256          | ✅               | ✅         | ✅        |
 | rsa-sha2-512          | ✅               | ✅         | ✅        |
+| ssh-mldsa44-ed25519 [^next] | ✅         | ✅         | ✅        |
 | ssh-rsa               | ❌               | ❌         | ✅        |
 | ssh-dss               | ❌               | ❌         | ✅        |
 
