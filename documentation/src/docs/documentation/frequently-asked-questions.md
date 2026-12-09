@@ -34,9 +34,9 @@ description: "Answers to the most frequent questions about WebSSH: PRO purchase,
     Once done, WebSSH will prioritize IPv4 connections when both IPv4 and IPv6 are available for a host.
 
 ??? abstract "Does WebSSH support Agent Forwarding?"
-    Unfortunately, WebSSH does not support SSH Agent Forwarding at this time.
+    Yes, since WebSSH 34.0 ([WebSSH PRO](/documentation/pricing/)). Edit your connection, open **Security** and enable **Agent Forwarding**, or add `ForwardAgent yes` to its entry in your [SSH Config File](/documentation/help/SSH/ssh-config-file/).
 
-    A GitHub issue could be find to track this feature request : [#754](https://github.com/isontheline/pro.webssh.net/issues/754)
+    Your keys never leave your device: WebSSH asks you before each signature a server requests, and you choose which keys are offered. See [Agent Forwarding](/documentation/help/SSH/agent-forwarding/), and [Agent Forwarding: Troubleshooting](/documentation/help/SSH/agent-forwarding-troubleshooting/) if a server does not see your keys.
 
 ??? abstract "Does Dynamic Port Forwarding forwards all my device traffic?"
     No, Dynamic Port Forwarding (DPF) in WebSSH only forwards traffic from subsequent connections made within WebSSH app itself. It does not route all device traffic through the SSH tunnel. So DPF could act as a bastion host to access remote services from within WebSSH.

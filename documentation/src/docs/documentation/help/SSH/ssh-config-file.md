@@ -30,6 +30,7 @@ In order to edit the WebSSH SSH Config File just need to :
 | Keyword | Type | Expected value | Since | Example usage |
 | --- | --- | --- | --- | --- |
 | [Ciphers](https://man.openbsd.org/cgi-bin/man.cgi/OpenBSD-current/man5/ssh_config.5#Ciphers) | String | List of ciphers to use. Comma separated | 27.4 | [See Ciphers](/documentation/help/SSH/supported-algorithms/#ciphers) |
+| [ForwardAgent](https://man.openbsd.org/cgi-bin/man.cgi/OpenBSD-current/man5/ssh_config.5#ForwardAgent) | String | `yes` or `no`. Wins over the Agent Forwarding switch of the connection. Any other value is ignored. See [Agent Forwarding](/documentation/help/SSH/agent-forwarding/) | 34.0 | `ForwardAgent yes` |
 | [Host](https://man.openbsd.org/cgi-bin/man.cgi/OpenBSD-current/man5/ssh_config.5#Host) | String | Connection name (aka alias) pattern. See below for examples. | 20.6 | `Host MY_SERVER_NAME` |
 | [HostKeyAlgorithms](https://man.openbsd.org/cgi-bin/man.cgi/OpenBSD-current/man5/ssh_config.5#HostKeyAlgorithms) | String | List of host key algorithms to use. Comma separated | 27.4 | [See HostKeyAlgorithms](/documentation/help/SSH/supported-algorithms/#hostkeyalgorithms) |
 | [Hostname](https://man.openbsd.org/cgi-bin/man.cgi/OpenBSD-current/man5/ssh_config.5#Hostname) | String | Connection host | 20.6 | `Hostname my.host.com` |
