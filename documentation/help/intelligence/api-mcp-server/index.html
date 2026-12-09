@@ -4607,7 +4607,7 @@
 <p>The former <strong>WebSSH MCPB extension</strong> (<code>webssh-mcpb-dxt-extension</code>, which required Docker Desktop) is deprecated: the built-in bridge replaces it. You can remove the extension from Claude Desktop.</p>
 </blockquote>
 <h3 id="permissions">Permissions</h3>
-<p>Every action an assistant takes on your sessions belongs to a family, and each family has one answer: <strong>Allow</strong>, <strong>Ask</strong> (the default for all of them) or <strong>Deny</strong>. Ask shows a sheet in WebSSH with who is asking, which session and what is about to happen, where you can also allow the rest of that session. Defaults live in <strong>Settings</strong> &gt; <strong>API / MCP</strong> and on the <strong>AI Assistants</strong> screen, under <strong>Permissions</strong>, next to the open sessions where you answered "Always for this session" (forget one from its context menu, or reset them all).</p>
+<p>Every action an assistant takes on your sessions belongs to a family, and each family has one answer: <strong>Allow</strong>, <strong>Ask</strong> (the default for all of them) or <strong>Deny</strong>. Ask shows a sheet in WebSSH with who is asking, which session and what is about to happen, where you can also allow the rest of that session. The two answers that allow respond one second after the sheet appears, so that a key pressed while you were typing does not let a request through unread; <strong>Deny</strong> always responds at once. Defaults live in <strong>Settings</strong> &gt; <strong>API / MCP</strong> and on the <strong>AI Assistants</strong> screen, under <strong>Permissions</strong>, next to the open sessions where you answered "Always for this session" (forget one from its context menu, or reset them all).</p>
 <ul>
 <li><strong>Terminal commands</strong>: typed into the visible terminal, as if you had typed them.</li>
 <li><strong>Background commands</strong>: run on a separate channel of the session you already opened, nothing appears in the terminal, and the assistant gets the output and the exit status. WebSSH never opens a connection for it, and refuses it on mosh, Telnet and jump-host sessions. Outputs above 16 KB are written to <code>~/Downloads/WebSSH/&lt;session&gt;/</code> and the assistant receives the path and a preview.</li>
@@ -4672,7 +4672,7 @@
   <small>
     
       Last update:
-      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date">November 25, 2026</span>
+      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date">December 9, 2026</span>
       
     
   </small>

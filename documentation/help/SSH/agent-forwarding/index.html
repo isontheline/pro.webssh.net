@@ -4481,18 +4481,20 @@
 <p>Each time a program on the server wants to use one of your keys, WebSSH shows a sheet with:</p>
 <ul>
 <li>The session that asks</li>
+<li>The key, by the name it has in WebSSH</li>
 <li>The user the program logs in as</li>
-<li>The key and its fingerprint</li>
-<li>The host key fingerprint of the server it logs in to, when the server you are connected to runs OpenSSH 8.9 or later</li>
+<li>The host key fingerprint of the server it logs in to, when the server you are connected to runs OpenSSH 8.9 or later. It is the fingerprint <code>ssh</code> prints in the terminal the first time it meets that server, so you can compare the two.</li>
 </ul>
-<p>You then choose between <strong>Allow</strong>, <strong>Always for this key in this session</strong> and <strong>Deny</strong>.</p>
+<p>You then choose between <strong>Deny</strong> and <strong>Allow</strong>. Turn on <strong>Don't ask again for this key during this session</strong> before you allow, and the key signs without a question until the session ends.</p>
 <p>Good to know about this sheet:</p>
 <ul>
 <li>Listing the keys (<code>ssh-add -l</code>) never asks anything. Only a signature does.</li>
 <li>Without an answer within two minutes, the request is refused.</li>
 <li>A request is refused while WebSSH is locked or in the background. On iPhone and iPad, keep WebSSH in front while a remote command needs your key.</li>
 <li>A key protected by a passphrase that WebSSH does not remember asks for it in the same sheet, the first time it is used. The key the connection logs in with reuses the passphrase you typed at login.</li>
-<li><strong>Always for this key in this session</strong> is forgotten when the session is closed or reconnected.</li>
+<li><strong>Don't ask again for this key during this session</strong> is forgotten when the session is closed or reconnected.</li>
+<li><strong>Allow</strong> answers one second after the sheet appears, so that a key pressed too early does not allow a request you have not read.</li>
+<li>Your key never leaves your device: only the signature is sent to the server.</li>
 </ul>
 <h2 id="see-and-change-the-keys-during-a-session">See and change the keys during a session</h2>
 <p>On the terminal, press the "..." ellipsis button, choose <strong>Tools</strong>, then <strong>Agent Keys</strong>. On macOS it is also in the <strong>Connection</strong> menu.</p>
