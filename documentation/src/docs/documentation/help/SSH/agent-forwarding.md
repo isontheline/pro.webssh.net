@@ -54,11 +54,11 @@ The fewer keys you offer, the better: a server lists every key it is offered, an
 Each time a program on the server wants to use one of your keys, WebSSH shows a sheet with:
 
 - The session that asks
+- The key, by the name it has in WebSSH
 - The user the program logs in as
-- The key and its fingerprint
-- The host key fingerprint of the server it logs in to, when the server you are connected to runs OpenSSH 8.9 or later
+- The host key fingerprint of the server it logs in to, when the server you are connected to runs OpenSSH 8.9 or later. It is the fingerprint `ssh` prints in the terminal the first time it meets that server, so you can compare the two.
 
-You then choose between **Allow**, **Always for this key in this session** and **Deny**.
+You then choose between **Deny** and **Allow**. Turn on **Don't ask again for this key during this session** before you allow, and the key signs without a question until the session ends.
 
 Good to know about this sheet:
 
@@ -66,7 +66,9 @@ Good to know about this sheet:
 - Without an answer within two minutes, the request is refused.
 - A request is refused while WebSSH is locked or in the background. On iPhone and iPad, keep WebSSH in front while a remote command needs your key.
 - A key protected by a passphrase that WebSSH does not remember asks for it in the same sheet, the first time it is used. The key the connection logs in with reuses the passphrase you typed at login.
-- **Always for this key in this session** is forgotten when the session is closed or reconnected.
+- **Don't ask again for this key during this session** is forgotten when the session is closed or reconnected.
+- **Allow** answers one second after the sheet appears, so that a key pressed too early does not allow a request you have not read.
+- Your key never leaves your device: only the signature is sent to the server.
 
 ## See and change the keys during a session
 On the terminal, press the "..." ellipsis button, choose **Tools**, then **Agent Keys**. On macOS it is also in the **Connection** menu.
