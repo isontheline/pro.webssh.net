@@ -2270,6 +2270,20 @@
   
   
     <li class="md-nav__item">
+      <a href="../../howtos/SFTP/sftp-with-sudo/" class="md-nav__link">
+        SFTP with sudo
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../howtos/SFTP/startup-folder-path/" class="md-nav__link">
         Startup Folder / Path
       </a>
@@ -4536,6 +4550,13 @@ This allows advanced matching beyond the standard <code>*</code> and <code>?</co
 <td>Port used for SFTP connections when SFTP is served on a different port than SSH (dedicated SFTP daemon). Overrides <code>Port</code> for SFTP launches only, SCP keeps the SSH port.</td>
 <td>33.2</td>
 <td><code>#!SFTPPort 2022</code></td>
+</tr>
+<tr>
+<td>#!SFTPServer</td>
+<td>String</td>
+<td>Command the server runs in place of its SFTP subsystem, for SFTP launches only: the SFTP server of the host started through sudo, so that the file browser works with the rights of root. Takes precedence over the <strong>Open SFTP with sudo</strong> switch of the connection; <code>none</code> asks for the ordinary SFTP. See <a href="/documentation/help/howtos/SFTP/sftp-with-sudo/">SFTP with sudo</a></td>
+<td>34.0</td>
+<td><code>#!SFTPServer "sudo -n /usr/lib/openssh/sftp-server"</code></td>
 </tr>
 <tr>
 <td>#!SFTPTextEditorDefaultFileExtensions</td>

@@ -2382,6 +2382,20 @@
   
   
     <li class="md-nav__item">
+      <a href="../../help/howtos/SFTP/sftp-with-sudo/" class="md-nav__link">
+        SFTP with sudo
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../help/howtos/SFTP/startup-folder-path/" class="md-nav__link">
         Startup Folder / Path
       </a>
@@ -4500,10 +4514,10 @@
 <p class="admonition-title">Skip the “Are you sure to edit?” prompt for your usual extensions</p>
 <p>Add <code>#!SFTPTextEditorDefaultFileExtensions .conf,.env,.yml,.json</code> to your <a href="/documentation/help/SSH/ssh-config-file/">WebSSH SSH Config File</a>. Files with those extensions open directly in the editor.</p>
 </div>
-<div class="admonition warning">
-<p class="admonition-title">Files owned by root</p>
-<p>SFTP runs with the permissions of the user you log in as. If the file belongs to root and your user cannot write it, use option 2 or 3 with <code>sudo</code>, or copy the file to your home directory, edit it there, then <code>sudo cp</code> it back.</p>
-</div>
+<details class="warning">
+<summary>Files owned by root</summary>
+<p>SFTP runs with the permissions of the user you log in as. If the file belongs to root and your user cannot write it, use option 2 or 3 with <code>sudo</code>, or copy the file to your home directory, edit it there, then <code>sudo cp</code> it back. Since WebSSH 34.0, with <a href="/documentation/pricing/">WebSSH PRO</a>, the SFTP browser itself can work as root: see <a href="/documentation/help/howtos/SFTP/sftp-with-sudo/">SFTP with sudo</a>.</p>
+</details>
 <p>Since WebSSH 32.9 you can also open a file browser (SCP) directly from an SSH terminal, so you can switch from shell to editor without launching a second connection.</p>
 <h2 id="option-2-nano-or-vim-over-ssh">Option 2: nano or vim over SSH</h2>
 <p>Best for root-owned files and for servers where you already have a shell open.</p>
@@ -4580,7 +4594,7 @@ docker<span class="w"> </span>compose<span class="w"> </span>-f<span class="w"> 
 </ul>
 <h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
 <h3 id="can-i-edit-a-file-owned-by-root-with-the-sftp-editor">Can I edit a file owned by root with the SFTP editor?</h3>
-<p>Only if the user you log in as can write it, because SFTP uses that user's permissions. For root-owned files use sudo nano or sudo vim in an SSH session, a sudo sed one-liner, or edit a copy in your home directory and copy it back with sudo cp.</p>
+<p>Only if the user you log in as can write it, because SFTP uses that user's permissions. For root-owned files use sudo nano or sudo vim in an SSH session, a sudo sed one-liner, or edit a copy in your home directory and copy it back with sudo cp. Since WebSSH 34.0, WebSSH PRO can also <a href="/documentation/help/howtos/SFTP/sftp-with-sudo/">open SFTP with sudo</a>, so that the browser and its editor work as root.</p>
 <h3 id="how-do-i-press-esc-or-ctrl-in-vim-and-nano-on-an-iphone">How do I press Esc or Ctrl in vim and nano on an iPhone?</h3>
 <p>WebSSH shows an accessory row above the on-screen keyboard with Esc, Ctrl, Tab and the arrow keys. For sequences you type often, create a snippet with key tokens such as <esc>:wq for vim or <ctrl-o> and <ctrl-x> for nano.</p>
 <h3 id="how-do-i-check-a-config-file-before-restarting-the-service">How do I check a config file before restarting the service?</h3>
@@ -4597,7 +4611,7 @@ docker<span class="w"> </span>compose<span class="w"> </span>-f<span class="w"> 
       "name": "Can I edit a file owned by root with the SFTP editor?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Only if the user you log in as can write it, because SFTP uses that user's permissions. For root-owned files use sudo nano or sudo vim in an SSH session, a sudo sed one-liner, or edit a copy in your home directory and copy it back with sudo cp."
+        "text": "Only if the user you log in as can write it, because SFTP uses that user's permissions. For root-owned files use sudo nano or sudo vim in an SSH session, a sudo sed one-liner, or edit a copy in your home directory and copy it back with sudo cp. Since WebSSH 34.0, WebSSH PRO can also open SFTP with sudo, so that the browser and its editor work as root."
       }
     },
     {
@@ -4633,7 +4647,7 @@ docker<span class="w"> </span>compose<span class="w"> </span>-f<span class="w"> 
   <small>
     
       Last update:
-      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date">September 23, 2026</span>
+      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date">December 9, 2026</span>
       
     
   </small>

@@ -1205,7 +1205,7 @@
     <loc>https://webssh.net/documentation/guides/edit-config-file-remote-server-iphone/</loc>
 
     
-    <lastmod>2026-09-23T07:22:06+00:00</lastmod>
+    <lastmod>2026-12-09T14:55:06+00:00</lastmod>
 
       
       
@@ -1855,7 +1855,7 @@
     <loc>https://webssh.net/documentation/help/SSH/ssh-config-file/</loc>
 
     
-    <lastmod>2026-12-09T09:06:48+00:00</lastmod>
+    <lastmod>2026-12-09T14:55:06+00:00</lastmod>
 
       
       
@@ -2895,6 +2895,31 @@
 
         
           <changefreq>yearly</changefreq>
+        
+      
+    
+  </url>
+  
+  
+  <url>
+    <loc>https://webssh.net/documentation/help/howtos/SFTP/sftp-with-sudo/</loc>
+
+    
+    <lastmod>2026-12-09T14:55:06+00:00</lastmod>
+
+      
+      
+      
+        
+        
+        
+        
+        
+        
+        
+
+        
+          <changefreq>daily</changefreq>
         
       
     
