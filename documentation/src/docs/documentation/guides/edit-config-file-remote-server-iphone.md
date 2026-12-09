@@ -31,8 +31,8 @@ With an external keyboard the editor supports search and replace (**Cmd-F**, **C
 !!! tip "Skip the “Are you sure to edit?” prompt for your usual extensions"
     Add `#!SFTPTextEditorDefaultFileExtensions .conf,.env,.yml,.json` to your [WebSSH SSH Config File](/documentation/help/SSH/ssh-config-file/). Files with those extensions open directly in the editor.
 
-!!! warning "Files owned by root"
-    SFTP runs with the permissions of the user you log in as. If the file belongs to root and your user cannot write it, use option 2 or 3 with `sudo`, or copy the file to your home directory, edit it there, then `sudo cp` it back.
+??? warning "Files owned by root"
+    SFTP runs with the permissions of the user you log in as. If the file belongs to root and your user cannot write it, use option 2 or 3 with `sudo`, or copy the file to your home directory, edit it there, then `sudo cp` it back. Since WebSSH 34.0, with [WebSSH PRO](/documentation/pricing/), the SFTP browser itself can work as root: see [SFTP with sudo](/documentation/help/howtos/SFTP/sftp-with-sudo/).
 
 Since WebSSH 32.9 you can also open a file browser (SCP) directly from an SSH terminal, so you can switch from shell to editor without launching a second connection.
 
@@ -116,7 +116,7 @@ sudo cp /etc/nginx/nginx.conf.bak-2026-09-23 /etc/nginx/nginx.conf && sudo syste
 
 ### Can I edit a file owned by root with the SFTP editor?
 
-Only if the user you log in as can write it, because SFTP uses that user's permissions. For root-owned files use sudo nano or sudo vim in an SSH session, a sudo sed one-liner, or edit a copy in your home directory and copy it back with sudo cp.
+Only if the user you log in as can write it, because SFTP uses that user's permissions. For root-owned files use sudo nano or sudo vim in an SSH session, a sudo sed one-liner, or edit a copy in your home directory and copy it back with sudo cp. Since WebSSH 34.0, WebSSH PRO can also [open SFTP with sudo](/documentation/help/howtos/SFTP/sftp-with-sudo/), so that the browser and its editor work as root.
 
 ### How do I press Esc or Ctrl in vim and nano on an iPhone?
 
@@ -140,7 +140,7 @@ Yes. With an external keyboard use Cmd-F to search, Cmd-Option-F to replace, Shi
       "name": "Can I edit a file owned by root with the SFTP editor?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Only if the user you log in as can write it, because SFTP uses that user's permissions. For root-owned files use sudo nano or sudo vim in an SSH session, a sudo sed one-liner, or edit a copy in your home directory and copy it back with sudo cp."
+        "text": "Only if the user you log in as can write it, because SFTP uses that user's permissions. For root-owned files use sudo nano or sudo vim in an SSH session, a sudo sed one-liner, or edit a copy in your home directory and copy it back with sudo cp. Since WebSSH 34.0, WebSSH PRO can also open SFTP with sudo, so that the browser and its editor work as root."
       }
     },
     {
