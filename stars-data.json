@@ -2,18 +2,6 @@
   "version": 1,
   "snapshots": [
     {
-      "timestamp": "2026-10-19T03:42:37.876Z",
-      "totalStars": 663,
-      "repos": [
-        {
-          "fullName": "isontheline/pro.webssh.net",
-          "name": "pro.webssh.net",
-          "owner": "isontheline",
-          "stars": 663
-        }
-      ]
-    },
-    {
       "timestamp": "2026-10-20T03:39:58.449Z",
       "totalStars": 663,
       "repos": [
@@ -624,7 +612,19 @@
           "stars": 728
         }
       ]
+    },
+    {
+      "timestamp": "2026-12-10T03:38:35.975Z",
+      "totalStars": 729,
+      "repos": [
+        {
+          "fullName": "isontheline/pro.webssh.net",
+          "name": "pro.webssh.net",
+          "owner": "isontheline",
+          "stars": 729
+        }
+      ]
     }
   ],
-  "starsAtLastNotification": 728
+  "starsAtLastNotification": 729
 }
