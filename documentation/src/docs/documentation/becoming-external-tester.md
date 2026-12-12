@@ -19,6 +19,6 @@ title: Beta Enrollment
 To enroll for WebSSH Beta Releases, just click[^1] on this shiny button :
 
 ## WebSSH - SysAdmin Tools
-[:fontawesome-solid-flask: Enroll now for WebSSH](https://testflight.apple.com/join/QSrBK59z){: .md-button .md-button--primary }
+[:fontawesome-solid-flask: Enroll now for WebSSH](https://beta.webssh.app){: .md-button .md-button--primary }
 
 [^1]: Good luck :smile:
