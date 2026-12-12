@@ -45,7 +45,7 @@ On the terminal, press the "..." ellipsis button, choose **Tools**, then **Agent
 | The server does not allow agent forwarding | Continue below |
 | The agent could not be forwarded | Reconnect. If it happens again, read the WebSSH logs (see the end of this page) |
 
-The same reason is shown in the **Connection Info** sheet, in its Security section, and written in the WebSSH logs (**Settings > Logs**).
+The same reason is shown in the **Connection Info** sheet, in its Security section, and written in the WebSSH logs (**Settings > Maintenance > Log Reports**).
 
 Also check that nothing turns it off in your SSH Config File: a `ForwardAgent no` under a `Host` pattern that matches the connection wins over the switch.
 
