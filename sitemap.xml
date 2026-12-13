@@ -130,7 +130,7 @@
     <loc>https://webssh.net/documentation/frequently-asked-questions/</loc>
 
     
-    <lastmod>2026-12-09T09:06:48+00:00</lastmod>
+    <lastmod>2026-12-13T20:19:11+00:00</lastmod>
 
       
       
@@ -1730,7 +1730,7 @@
     <loc>https://webssh.net/documentation/help/SSH/agent-forwarding-troubleshooting/</loc>
 
     
-    <lastmod>2026-12-12T13:50:52+00:00</lastmod>
+    <lastmod>2026-12-13T20:19:11+00:00</lastmod>
 
       
       
@@ -1755,7 +1755,32 @@
     <loc>https://webssh.net/documentation/help/SSH/agent-forwarding/</loc>
 
     
-    <lastmod>2026-12-09T17:52:39+00:00</lastmod>
+    <lastmod>2026-12-13T20:19:11+00:00</lastmod>
+
+      
+      
+      
+        
+        
+        
+        
+        
+        
+        
+
+        
+          <changefreq>daily</changefreq>
+        
+      
+    
+  </url>
+  
+  
+  <url>
+    <loc>https://webssh.net/documentation/help/SSH/hardware-keys/</loc>
+
+    
+    <lastmod>2026-12-13T20:19:11+00:00</lastmod>
 
       
       
@@ -1830,7 +1855,7 @@
     <loc>https://webssh.net/documentation/help/SSH/public-private-key/</loc>
 
     
-    <lastmod>2026-09-28T19:34:42+00:00</lastmod>
+    <lastmod>2026-12-13T20:19:11+00:00</lastmod>
 
       
       

@@ -1562,6 +1562,19 @@
     4. The keys are listed but the login fails
   </a>
   
+    <nav class="md-nav" aria-label="4. The keys are listed but the login fails">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#security-keys" class="md-nav__link">
+    Security keys
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1615,6 +1628,20 @@
     <li class="md-nav__item">
       <a href="../agent-forwarding/" class="md-nav__link">
         Agent Forwarding
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../hardware-keys/" class="md-nav__link">
+        Hardware Keys
       </a>
     </li>
   
@@ -1772,17 +1799,17 @@
       
       
       
-      <input class="md-nav__toggle md-toggle " data-md-toggle="__nav_3_13_3_13" type="checkbox" id="__nav_3_13_3_13" >
+      <input class="md-nav__toggle md-toggle " data-md-toggle="__nav_3_13_3_14" type="checkbox" id="__nav_3_13_3_14" >
       
       
       
-        <label class="md-nav__link" for="__nav_3_13_3_13" tabindex="0" aria-expanded="false">
+        <label class="md-nav__link" for="__nav_3_13_3_14" tabindex="0" aria-expanded="false">
           Terminal settings
           <span class="md-nav__icon md-icon"></span>
         </label>
       
       <nav class="md-nav" aria-label="Terminal settings" data-md-level="4">
-        <label class="md-nav__title" for="__nav_3_13_3_13">
+        <label class="md-nav__title" for="__nav_3_13_3_14">
           <span class="md-nav__icon md-icon"></span>
           Terminal settings
         </label>
@@ -4452,6 +4479,19 @@
     4. The keys are listed but the login fails
   </a>
   
+    <nav class="md-nav" aria-label="4. The keys are listed but the login fails">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#security-keys" class="md-nav__link">
+    Security keys
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -4637,6 +4677,10 @@
 <td><code>Received disconnect ... Too many authentication failures</code></td>
 <td>The next server gave up before reaching the right key. Offer fewer keys: <strong>Security &gt; Offered Keys &gt; A list for this connection</strong></td>
 </tr>
+<tr>
+<td><code>agent key ECDSA-SK SHA256:... returned incorrect signature type</code>, then <code>signing failed for ECDSA-SK "my-key" from agent: signature algorithm not supported</code></td>
+<td>The key is held by a security key, and the <code>ssh</code> of this server is older than OpenSSH 10.3. See <a href="#security-keys">Security keys</a></td>
+</tr>
 </tbody>
 </table>
 <p>For a Git host, the same test without a shell:</p>
@@ -4648,6 +4692,20 @@
 <p>To go one server further, the <code>ssh</code> you run on the first server must forward the agent too:</p>
 <div class="highlight"><pre><span></span><code>ssh<span class="w"> </span>-A<span class="w"> </span>user@next-server
 </code></pre></div>
+<h3 id="security-keys">Security keys</h3>
+<p>A <a href="/documentation/help/SSH/hardware-keys/#security-key">security key</a> signs in a form that the <code>ssh</code> program accepts from an agent since OpenSSH 10.3. With an older one, you allow the request, touch the security key, and <code>ssh</code> then drops the signature without sending it:</p>
+<div class="highlight"><pre><span></span><code>agent key ECDSA-SK SHA256:... returned incorrect signature type
+sign_and_send_pubkey: signing failed for ECDSA-SK "my-key" from agent: signature algorithm not supported
+</code></pre></div>
+<p>Check the version on the server you are connected to:</p>
+<div class="highlight"><pre><span></span><code>ssh<span class="w"> </span>-V
+</code></pre></div>
+<p>What can be done:</p>
+<ul>
+<li>Update OpenSSH on that server to 10.3 or later. On Debian 13, it is in the <code>trixie-backports</code> suite.</li>
+<li>Or offer another key to that server: an ordinary key, or a Secure Enclave key.</li>
+</ul>
+<p>Logging in directly with the security key is not concerned: only its use through the agent is.</p>
 <h2 id="5-sudo-tmux-and-screen">5. sudo, tmux and screen</h2>
 <h3 id="sudo">sudo</h3>
 <p><code>sudo</code> does not pass <code>SSH_AUTH_SOCK</code> to the command it runs, so <code>sudo git pull</code> finds no agent. Keep the variable for that command:</p>
@@ -4669,7 +4727,7 @@
   <small>
     
       Last update:
-      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date">December 12, 2026</span>
+      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date">December 13, 2026</span>
       
     
   </small>

@@ -1497,6 +1497,20 @@
   
   
     <li class="md-nav__item">
+      <a href="../hardware-keys/" class="md-nav__link">
+        Hardware Keys
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../keyboard-shortcuts-combo-keys/" class="md-nav__link">
         Keyboard Shortcuts
       </a>
@@ -1703,17 +1717,17 @@
       
       
       
-      <input class="md-nav__toggle md-toggle " data-md-toggle="__nav_3_13_3_13" type="checkbox" id="__nav_3_13_3_13" >
+      <input class="md-nav__toggle md-toggle " data-md-toggle="__nav_3_13_3_14" type="checkbox" id="__nav_3_13_3_14" >
       
       
       
-        <label class="md-nav__link" for="__nav_3_13_3_13" tabindex="0" aria-expanded="false">
+        <label class="md-nav__link" for="__nav_3_13_3_14" tabindex="0" aria-expanded="false">
           Terminal settings
           <span class="md-nav__icon md-icon"></span>
         </label>
       
       <nav class="md-nav" aria-label="Terminal settings" data-md-level="4">
-        <label class="md-nav__title" for="__nav_3_13_3_13">
+        <label class="md-nav__title" for="__nav_3_13_3_14">
           <span class="md-nav__icon md-icon"></span>
           Terminal settings
         </label>
@@ -4373,6 +4387,7 @@
 <p>The public key part, on the other hand, is stored on the server and can be shared with other users or servers without compromising the security of the private key. It is safe to share the public key because it can only be used to encrypt messages that can only be decrypted by the corresponding private key.</p>
 <p>In summary, SSH public key authentication is a secure way to authenticate users and encrypt data over unsecured networks. The private key should be protected with a passphrase to prevent unauthorized access, while the public key can be shared with other users and servers. </p>
 <p><strong>Always remember to keep the private key on your device and never share it with anyone.</strong></p>
+<p>WebSSH can also create a key whose private part cannot be read or copied at all, in the Secure Enclave of your device or on a FIDO2 security key: see <a href="/documentation/help/SSH/hardware-keys/">Hardware Keys</a>.</p>
 <h2 id="public-key">Public Key</h2>
 <p>SSH public key format is a standardized format that allows for interoperability between different SSH implementations. There are several different SSH public key formats, but the two most commonly used formats are OpenSSH and RFC4716. </p>
 <p><strong>WebSSH supports only OpenSSH format for Public Keys.</strong></p>
@@ -4438,7 +4453,7 @@ AAAAB3NzaC1yc2EAAAADAQABAAABAQDhskNQOvkgBAWmjypFOK9VV+mF5EC5V5
   <small>
     
       Last update:
-      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date">September 28, 2026</span>
+      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date">December 13, 2026</span>
       
     
   </small>

@@ -16,7 +16,7 @@
         <link rel="prev" href="../agent-forwarding-troubleshooting/">
       
       
-        <link rel="next" href="../keyboard-shortcuts-combo-keys/">
+        <link rel="next" href="../hardware-keys/">
       
       <link rel="icon" href="../../../../images/favicon.ico">
       <meta name="generator" content="mkdocs-1.4.3, mkdocs-material-9.0.4">
@@ -1548,6 +1548,19 @@
     Choose the keys offered
   </a>
   
+    <nav class="md-nav" aria-label="Choose the keys offered">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#hardware-keys" class="md-nav__link">
+    Hardware keys
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1582,6 +1595,20 @@
   
 </nav>
       
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../hardware-keys/" class="md-nav__link">
+        Hardware Keys
+      </a>
     </li>
   
 
@@ -1738,17 +1765,17 @@
       
       
       
-      <input class="md-nav__toggle md-toggle " data-md-toggle="__nav_3_13_3_13" type="checkbox" id="__nav_3_13_3_13" >
+      <input class="md-nav__toggle md-toggle " data-md-toggle="__nav_3_13_3_14" type="checkbox" id="__nav_3_13_3_14" >
       
       
       
-        <label class="md-nav__link" for="__nav_3_13_3_13" tabindex="0" aria-expanded="false">
+        <label class="md-nav__link" for="__nav_3_13_3_14" tabindex="0" aria-expanded="false">
           Terminal settings
           <span class="md-nav__icon md-icon"></span>
         </label>
       
       <nav class="md-nav" aria-label="Terminal settings" data-md-level="4">
-        <label class="md-nav__title" for="__nav_3_13_3_13">
+        <label class="md-nav__title" for="__nav_3_13_3_14">
           <span class="md-nav__icon md-icon"></span>
           Terminal settings
         </label>
@@ -4390,6 +4417,19 @@
     Choose the keys offered
   </a>
   
+    <nav class="md-nav" aria-label="Choose the keys offered">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#hardware-keys" class="md-nav__link">
+    Hardware keys
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -4477,6 +4517,12 @@
 </ol>
 <p>To decide for one connection only, open its <strong>Security</strong> options, then <strong>Offered Keys</strong>, and choose <strong>A list for this connection</strong>. The connection then offers exactly the keys checked there. Its own key is checked to begin with and can be unchecked, for instance to log in to a bastion with one key and offer another one to the servers behind it.</p>
 <p>The fewer keys you offer, the better: a server lists every key it is offered, and the next server gives up after a few keys that it does not know.</p>
+<h3 id="hardware-keys">Hardware keys</h3>
+<p>A key held by the Secure Enclave or by a security key can be offered too (see <a href="/documentation/help/SSH/hardware-keys/">Hardware Keys</a>):</p>
+<ul>
+<li>A Secure Enclave key is offered by the device that holds it. On your other devices it is skipped.</li>
+<li>A security key is offered on every device. For it, the server you run <code>ssh</code> on needs <strong>OpenSSH 10.3 or later</strong>: an older <code>ssh</code> refuses the signature of a security key that comes from an agent.</li>
+</ul>
 <h2 id="allow-a-signature">Allow a signature</h2>
 <p>Each time a program on the server wants to use one of your keys, WebSSH shows a sheet with:</p>
 <ul>
@@ -4492,6 +4538,7 @@
 <li>Without an answer within two minutes, the request is refused.</li>
 <li>A request is refused while WebSSH is locked or in the background. On iPhone and iPad, keep WebSSH in front while a remote command needs your key.</li>
 <li>A key protected by a passphrase that WebSSH does not remember asks for it in the same sheet, the first time it is used. The key the connection logs in with reuses the passphrase you typed at login.</li>
+<li>A <a href="/documentation/help/SSH/hardware-keys/">hardware key</a> asks in its own way once you have allowed the request: Face ID or Touch ID for a Secure Enclave key, the system's sheet for a security key. <strong>Don't ask again for this key during this session</strong> skips the sheet of WebSSH, never the hardware.</li>
 <li><strong>Don't ask again for this key during this session</strong> is forgotten when the session is closed or reconnected.</li>
 <li><strong>Allow</strong> answers one second after the sheet appears, so that a key pressed too early does not allow a request you have not read.</li>
 <li>Your key never leaves your device: only the signature is sent to the server.</li>
@@ -4532,7 +4579,7 @@
   <small>
     
       Last update:
-      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date">December 9, 2026</span>
+      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date">December 13, 2026</span>
       
     
   </small>
