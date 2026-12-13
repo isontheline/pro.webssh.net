@@ -50,6 +50,12 @@ To decide for one connection only, open its **Security** options, then **Offered
 
 The fewer keys you offer, the better: a server lists every key it is offered, and the next server gives up after a few keys that it does not know.
 
+### Hardware keys
+A key held by the Secure Enclave or by a security key can be offered too (see [Hardware Keys](/documentation/help/SSH/hardware-keys/)):
+
+- A Secure Enclave key is offered by the device that holds it. On your other devices it is skipped.
+- A security key is offered on every device. For it, the server you run `ssh` on needs **OpenSSH 10.3 or later**: an older `ssh` refuses the signature of a security key that comes from an agent.
+
 ## Allow a signature
 Each time a program on the server wants to use one of your keys, WebSSH shows a sheet with:
 
@@ -66,6 +72,7 @@ Good to know about this sheet:
 - Without an answer within two minutes, the request is refused.
 - A request is refused while WebSSH is locked or in the background. On iPhone and iPad, keep WebSSH in front while a remote command needs your key.
 - A key protected by a passphrase that WebSSH does not remember asks for it in the same sheet, the first time it is used. The key the connection logs in with reuses the passphrase you typed at login.
+- A [hardware key](/documentation/help/SSH/hardware-keys/) asks in its own way once you have allowed the request: Face ID or Touch ID for a Secure Enclave key, the system's sheet for a security key. **Don't ask again for this key during this session** skips the sheet of WebSSH, never the hardware.
 - **Don't ask again for this key during this session** is forgotten when the session is closed or reconnected.
 - **Allow** answers one second after the sheet appears, so that a key pressed too early does not allow a request you have not read.
 - Your key never leaves your device: only the signature is sent to the server.

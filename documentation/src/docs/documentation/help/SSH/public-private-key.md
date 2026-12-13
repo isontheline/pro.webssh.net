@@ -17,6 +17,8 @@ In summary, SSH public key authentication is a secure way to authenticate users 
 
 **Always remember to keep the private key on your device and never share it with anyone.**
 
+WebSSH can also create a key whose private part cannot be read or copied at all, in the Secure Enclave of your device or on a FIDO2 security key: see [Hardware Keys](/documentation/help/SSH/hardware-keys/).
+
 ## Public Key
 SSH public key format is a standardized format that allows for interoperability between different SSH implementations. There are several different SSH public key formats, but the two most commonly used formats are OpenSSH and RFC4716. 
 

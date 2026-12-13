@@ -157,6 +157,9 @@ description: "Answers to the most frequent questions about WebSSH: PRO purchase,
     - [#976](https://github.com/isontheline/pro.webssh.net/issues/976)
     - [#1196](https://github.com/isontheline/pro.webssh.net/issues/1196)
 
+??? abstract "Can I keep an SSH key in the Secure Enclave or on a YubiKey?"
+    Yes, since WebSSH 34.0. WebSSH can create a key in the Secure Enclave of your iPhone, iPad or Mac, or on a FIDO2 security key such as a YubiKey. The private part can then be neither read nor copied. A key made with `ssh-keygen -t ecdsa-sk` on a computer cannot be imported: the key must be created by WebSSH. See [Hardware Keys](/documentation/help/SSH/hardware-keys/).
+
 ??? abstract "How can I generate an SSH public/private key pair using WebSSH?"
     To generate an SSH [Public / Private Key Pair](/documentation/help/SSH/public-private-key/) using WebSSH, please refer to this guide : [Create or Import a Public/Private Key Pair](/documentation/help/howtos/create-or-import-public-private-key-pair/)
 

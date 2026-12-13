@@ -110,6 +110,7 @@ ssh -v user@next-server 2>&1 | grep -iE "agent|offering|accepts|denied|sign|fail
 | `sign_and_send_pubkey: signing failed for ED25519 "my-key" from agent: agent refused operation` | WebSSH refused: you chose **Deny**, nobody answered within two minutes, or WebSSH was locked or in the background |
 | `Offering public key` for each key, never `Server accepts key`, then `Permission denied (publickey)` | The next server does not know any of your keys. Add the right line of `ssh-add -L` to its `~/.ssh/authorized_keys` |
 | `Received disconnect ... Too many authentication failures` | The next server gave up before reaching the right key. Offer fewer keys: **Security > Offered Keys > A list for this connection** |
+| `agent key ECDSA-SK SHA256:... returned incorrect signature type`, then `signing failed for ECDSA-SK "my-key" from agent: signature algorithm not supported` | The key is held by a security key, and the `ssh` of this server is older than OpenSSH 10.3. See [Security keys](#security-keys) |
 
 For a Git host, the same test without a shell:
 
@@ -128,6 +129,27 @@ To go one server further, the `ssh` you run on the first server must forward the
 ```bash
 ssh -A user@next-server
 ```
+
+### Security keys
+A [security key](/documentation/help/SSH/hardware-keys/#security-key) signs in a form that the `ssh` program accepts from an agent since OpenSSH 10.3. With an older one, you allow the request, touch the security key, and `ssh` then drops the signature without sending it:
+
+```
+agent key ECDSA-SK SHA256:... returned incorrect signature type
+sign_and_send_pubkey: signing failed for ECDSA-SK "my-key" from agent: signature algorithm not supported
+```
+
+Check the version on the server you are connected to:
+
+```bash
+ssh -V
+```
+
+What can be done:
+
+- Update OpenSSH on that server to 10.3 or later. On Debian 13, it is in the `trixie-backports` suite.
+- Or offer another key to that server: an ordinary key, or a Secure Enclave key.
+
+Logging in directly with the security key is not concerned: only its use through the agent is.
 
 ## 5. sudo, tmux and screen
 ### sudo
