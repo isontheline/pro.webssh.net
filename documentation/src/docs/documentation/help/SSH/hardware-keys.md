@@ -22,7 +22,7 @@ Both are free: no [WebSSH PRO](/documentation/pricing/) is needed.
 ## Requirements
 - The **Next** SSH engine, which is the default one. If a connection was set to Legacy, change it back in its **Security** options, under **SSH Engine**.
 - For a Secure Enclave key: a device that has a Secure Enclave.
-- For a security key: a FIDO2 security key, over USB or NFC.
+- For a security key: a FIDO2 security key. It connects over USB on iPhone, iPad and Mac, and over NFC on iPhone.
 
 ## Create a hardware key
 1. Go to WebSSH Settings (gear icon)
