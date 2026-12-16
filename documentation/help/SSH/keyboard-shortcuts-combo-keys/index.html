@@ -1558,8 +1558,8 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#clear-the-screen" class="md-nav__link">
-    Clear the screen
+  <a href="#clear-the-terminal" class="md-nav__link">
+    Clear the terminal
   </a>
   
 </li>
@@ -4345,8 +4345,8 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#clear-the-screen" class="md-nav__link">
-    Clear the screen
+  <a href="#clear-the-terminal" class="md-nav__link">
+    Clear the terminal
   </a>
   
 </li>
@@ -4396,16 +4396,37 @@
 <p class="admonition-title">tmux, vim and other full-screen programs</p>
 <p>These programs manage their own history: only what is on screen can be selected. See <a href="../../howtos/tmux/tmux-scrollback-buffer/">Scrollback buffer in tmux</a>.</p>
 </div>
-<h2 id="clear-the-screen">Clear the screen</h2>
-<p>Press <code>Ctrl + L</code>. The key is sent to the remote program: most shells (bash, zsh, fish…) clear the screen and keep the line being typed, while programs such as vim redraw their display.</p>
-<p><code>Ctrl + L</code> clears the screen only, the scrollback may still hold the previous output. To clear both, run this command at the shell prompt:</p>
-<div class="highlight"><pre><span></span><code>clear<span class="p">;</span><span class="w"> </span><span class="nb">printf</span><span class="w"> </span><span class="s1">'\033[3J'</span>
-</code></pre></div>
-<p>You can save it as a <a href="../../howtos/snippets/">snippet</a>, turn on <strong>Execute on tap</strong> and give it a <a href="../../howtos/snippets/#keyboard-shortcuts">keyboard shortcut</a> (WebSSH PRO).</p>
-<div class="admonition warning">
-<p class="admonition-title">⌥⌘K closes the connection</p>
+<h2 id="clear-the-terminal">Clear the terminal</h2>
+<table>
+<thead>
+<tr>
+<th>Shortcut</th>
+<th>What it clears</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Ctrl + L</code></td>
+<td>The screen only</td>
+</tr>
+<tr>
+<td><code>⌘K</code></td>
+<td>The screen and the scrollback, since WebSSH 34.1</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong><code>Ctrl + L</code></strong> is sent to the remote program: most shells (bash, zsh, fish…) clear the screen and keep the line being typed, while programs such as vim redraw their display.</li>
+<li><strong><code>⌘K</code></strong> works on macOS (also in the menu bar, <strong>Edit</strong> &gt; <strong>Clear Terminal</strong>) and on iPad with a hardware keyboard. WebSSH empties its own display and keeps the current line; nothing is sent to the server.</li>
+</ul>
+<details class="note">
+<summary>⌘K in tmux, vim and other full-screen programs</summary>
+<p>The program does not know that its display was cleared, so the screen stays incomplete until it is redrawn. Prefer <code>Ctrl + L</code> there. In tmux, <code>Ctrl + B</code> then <code>r</code> redraws the screen.</p>
+</details>
+<details class="warning">
+<summary>⌥⌘K closes the connection</summary>
 <p>On macOS, <code>⌥⌘K</code> is the shortcut of <strong>Connection</strong> &gt; <strong>Stop</strong>.</p>
-</div>
+</details>
 
   <hr>
 <div class="md-source-file">
