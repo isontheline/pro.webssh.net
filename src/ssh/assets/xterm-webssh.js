@@ -1069,6 +1069,20 @@ const PasswordPromptHelper = {
         }
     },
 
+    // The line of the prompt changed row without any output (⌘K). The signature
+    // follows it : a prompt the user chose to answer manually must not look like a
+    // new one at the next write, it would arm Enter again.
+    rowMoved: function (fromRow, toRow) {
+        const prefix = fromRow + '|';
+        if (PasswordPromptHelper._lastSignature === null || !PasswordPromptHelper._lastSignature.startsWith(prefix)) {
+            return;
+        }
+
+        PasswordPromptHelper._lastSignature = toRow + '|' + PasswordPromptHelper._lastSignature.substring(prefix.length);
+        PasswordPromptHelper._promptRow = toRow;
+        PasswordPromptHelper.reposition();
+    },
+
     // Called by native after the password has been pasted, on any other user
     // keystroke while armed, or when arming is vetoed. _lastSignature is kept on
     // purpose : the current prompt must not re-arm (see its declaration above).
@@ -1278,6 +1292,18 @@ const TerminalHelper = {
         // Not left to onSelectionChange : it is muted while a find session is open
         // (#539) and debounced by 500 ms on iOS, ⌘C would copy an older selection :
         TerminalHelper.lastSelectedText = TerminalHelper.exportSelectedText();
+    },
+
+    // ⌘K / Edit ▸ Clear Terminal (native : WKTermView.clearTerminal) : screen and
+    // scrollback, the line of the cursor moves to the top. Display only, nothing is
+    // sent to the remote program : vim or tmux do not know that their screen is gone.
+    clearTerminal: function () {
+        const buffer = terminal.buffer.active;
+        const cursorRow = buffer.baseY + buffer.cursorY;
+
+        TerminalHelper.clearSelection();
+        terminal.clear();
+        PasswordPromptHelper.rowMoved(cursorRow, buffer.baseY + buffer.cursorY);
     },
 
     selectScreen: function () {

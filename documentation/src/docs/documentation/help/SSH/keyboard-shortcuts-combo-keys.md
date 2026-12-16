@@ -24,16 +24,18 @@ To copy everything without selecting it, use the **...** menu of the terminal, t
 !!! note "tmux, vim and other full-screen programs"
     These programs manage their own history: only what is on screen can be selected. See [Scrollback buffer in tmux](../howtos/tmux/tmux-scrollback-buffer.md).
 
-## Clear the screen
-Press `Ctrl + L`. The key is sent to the remote program: most shells (bash, zsh, fish…) clear the screen and keep the line being typed, while programs such as vim redraw their display.
+## Clear the terminal
 
-`Ctrl + L` clears the screen only, the scrollback may still hold the previous output. To clear both, run this command at the shell prompt:
+| Shortcut | What it clears |
+| --- | --- |
+| `Ctrl + L` | The screen only |
+| `⌘K` | The screen and the scrollback, since WebSSH 34.1 |
 
-```bash
-clear; printf '\033[3J'
-```
+* **`Ctrl + L`** is sent to the remote program: most shells (bash, zsh, fish…) clear the screen and keep the line being typed, while programs such as vim redraw their display.
+* **`⌘K`** works on macOS (also in the menu bar, **Edit** > **Clear Terminal**) and on iPad with a hardware keyboard. WebSSH empties its own display and keeps the current line; nothing is sent to the server.
 
-You can save it as a [snippet](../howtos/snippets.md), turn on **Execute on tap** and give it a [keyboard shortcut](../howtos/snippets.md#keyboard-shortcuts) (WebSSH PRO).
+??? note "⌘K in tmux, vim and other full-screen programs"
+    The program does not know that its display was cleared, so the screen stays incomplete until it is redrawn. Prefer `Ctrl + L` there. In tmux, `Ctrl + B` then `r` redraws the screen.
 
-!!! warning "⌥⌘K closes the connection"
+??? warning "⌥⌘K closes the connection"
     On macOS, `⌥⌘K` is the shortcut of **Connection** > **Stop**.

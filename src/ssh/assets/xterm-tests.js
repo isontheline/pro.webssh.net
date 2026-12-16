@@ -169,6 +169,10 @@ const XtermTests = {
 
         selectAll: function () {
             return XtermTests.selectAll.demo();
+        },
+
+        clear: function () {
+            return XtermTests.clear.demo();
         }
     },
 
@@ -672,6 +676,62 @@ const XtermTests = {
             await write('\x1b[?1049l');
 
             TerminalHelper.clearSelection();
+            return results.every((ok) => ok);
+        }
+    },
+
+    // ⌘K / Edit ▸ Clear Terminal : calls TerminalHelper.clearTerminal() like
+    // WKTermView.clearTerminal does. Resets the terminal first, console only.
+    clear: {
+        demo: async function () {
+            const write = (data) => new Promise((resolve) => terminal.write(data, resolve));
+            const check = (label, ok) => {
+                console.log((ok ? 'PASS' : 'FAIL') + ' : ' + label);
+                return ok;
+            };
+            const buffer = () => terminal.buffer.active;
+            const row = (index) => buffer().getLine(index).translateToString(true);
+            const results = [];
+
+            terminal.reset();
+            await write(Array.from({ length: terminal.rows * 3 }, (_, i) => 'row ' + (i + 1)).join('\r\n') + '\r\nprompt$ typed');
+            TerminalHelper.selectAll();
+            TerminalHelper.clearTerminal();
+            results.push(check('screen and scrollback gone, one screen of rows left',
+                buffer().length === terminal.rows && buffer().baseY === 0
+                && Array.from({ length: terminal.rows - 1 }, (_, i) => row(i + 1)).every((text) => text === '')));
+            results.push(check('the line being typed is kept, cursor behind it',
+                row(0) === 'prompt$ typed' && buffer().cursorY === 0 && buffer().cursorX === 'prompt$ typed'.length));
+            results.push(check('no selection left, nothing to copy',
+                terminal.getSelection() === '' && TerminalHelper.lastSelectedText === null));
+            await write(' more\r\nnext');
+            results.push(check('output goes on from there', row(0) === 'prompt$ typed more' && row(1) === 'next'));
+
+            // A prompt dismissed by the user stays dismissed once its row changed :
+            const helper = PasswordPromptHelper;
+            const saved = [helper.enabled, helper.hasPassword, helper._lastSignature, helper.armed];
+            terminal.reset();
+            await write('one\r\ntwo\r\nPassword: ');
+            helper.enabled = true;
+            helper.hasPassword = true;
+            helper._lastSignature = null;
+            helper.check();
+            const armedFirst = helper.armed;
+            helper.hideHint();
+            TerminalHelper.clearTerminal();
+            helper.check();
+            results.push(check('dismissed password hint does not come back', armedFirst && !helper.armed));
+            helper.hide(false);
+            [helper.enabled, helper.hasPassword, helper._lastSignature, helper.armed] = saved;
+
+            terminal.reset();
+            await write('shell history\x1b[?1049h\x1b[Hone\r\ntwo\r\nthree');
+            TerminalHelper.clearTerminal();
+            const alternate = row(0) === 'three' && row(1) === '';
+            await write('\x1b[?1049l');
+            results.push(check('alternate buffer : cleared, the shell behind it untouched', alternate && row(0) === 'shell history'));
+
+            terminal.reset();
             return results.every((ok) => ok);
         }
     }
