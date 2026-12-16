@@ -1550,6 +1550,20 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#select-all-and-copy" class="md-nav__link">
+    Select all and copy
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#clear-the-screen" class="md-nav__link">
+    Clear the screen
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -4323,6 +4337,20 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#select-all-and-copy" class="md-nav__link">
+    Select all and copy
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#clear-the-screen" class="md-nav__link">
+    Clear the screen
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -4361,13 +4389,30 @@
 </table>
 <h2 id="shift-enter">Shift + Enter</h2>
 <p>Since WebSSH 33.4, <code>Shift + Enter</code> sends a line feed (the same as <code>Ctrl + J</code>) instead of a plain <code>Enter</code>: a new line in the prompt of Claude Code and other coding agents. See <a href="../../howtos/SSH/shift-enter-new-line/">Shift + Enter for a New Line</a>.</p>
+<h2 id="select-all-and-copy">Select all and copy</h2>
+<p>Since WebSSH 34.1, <code>⌘A</code> selects the whole terminal buffer, scrollback included, on macOS and on iPad with a hardware keyboard. <code>⌘C</code> then copies it.</p>
+<p>To copy everything without selecting it, use the <strong>...</strong> menu of the terminal, then <strong>Copy</strong> &gt; <strong>Copy All</strong>.</p>
+<div class="admonition note">
+<p class="admonition-title">tmux, vim and other full-screen programs</p>
+<p>These programs manage their own history: only what is on screen can be selected. See <a href="../../howtos/tmux/tmux-scrollback-buffer/">Scrollback buffer in tmux</a>.</p>
+</div>
+<h2 id="clear-the-screen">Clear the screen</h2>
+<p>Press <code>Ctrl + L</code>. The key is sent to the remote program: most shells (bash, zsh, fish…) clear the screen and keep the line being typed, while programs such as vim redraw their display.</p>
+<p><code>Ctrl + L</code> clears the screen only, the scrollback may still hold the previous output. To clear both, run this command at the shell prompt:</p>
+<div class="highlight"><pre><span></span><code>clear<span class="p">;</span><span class="w"> </span><span class="nb">printf</span><span class="w"> </span><span class="s1">'\033[3J'</span>
+</code></pre></div>
+<p>You can save it as a <a href="../../howtos/snippets/">snippet</a>, turn on <strong>Execute on tap</strong> and give it a <a href="../../howtos/snippets/#keyboard-shortcuts">keyboard shortcut</a> (WebSSH PRO).</p>
+<div class="admonition warning">
+<p class="admonition-title">⌥⌘K closes the connection</p>
+<p>On macOS, <code>⌥⌘K</code> is the shortcut of <strong>Connection</strong> &gt; <strong>Stop</strong>.</p>
+</div>
 
   <hr>
 <div class="md-source-file">
   <small>
     
       Last update:
-      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date">November 16, 2026</span>
+      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date">December 16, 2026</span>
       
     
   </small>
