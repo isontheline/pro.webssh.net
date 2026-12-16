@@ -165,6 +165,10 @@ const XtermTests = {
 
         search: function () {
             return XtermTests.search.demo();
+        },
+
+        selectAll: function () {
+            return XtermTests.selectAll.demo();
         }
     },
 
@@ -617,6 +621,58 @@ const XtermTests = {
 
             SearchHelper.end();
             check('end() restores selection notifications', SearchHelper.active === false && TerminalHelper.canNotifySelectionChange === true);
+        }
+    },
+
+    // ⌘A / Edit ▸ Select All : calls TerminalHelper.selectAll() like
+    // WKTermView.selectAll does. Resets the terminal first. The results go to the
+    // console only : written in the terminal they would change what is selected.
+    selectAll: {
+        demo: async function () {
+            const write = (data) => new Promise((resolve) => terminal.write(data, resolve));
+            const check = (label, ok) => {
+                console.log((ok ? 'PASS' : 'FAIL') + ' : ' + label);
+                return ok;
+            };
+            const results = [];
+
+            terminal.reset();
+            await write('');
+            TerminalHelper.lastSelectedText = 'older selection';
+            TerminalHelper.selectAll();
+            results.push(check('blank terminal : nothing selected, nothing left to copy',
+                terminal.getSelection() === '' && TerminalHelper.lastSelectedText === null));
+
+            await write('first\r\n\r\nprompt$ ');
+            TerminalHelper.selectAll();
+            results.push(check('short screen : inner blank row kept, blank rows below the prompt left out',
+                /^first\r?\n\r?\nprompt\$ ?$/.test(terminal.getSelection())));
+
+            const count = terminal.rows * 3;
+            const lines = Array.from({ length: count }, (_, i) => 'row ' + (i + 1));
+            terminal.reset();
+            await write(lines.join('\r\n'));
+            TerminalHelper.selectAll();
+            results.push(check('scrollback included : ' + count + ' rows',
+                terminal.getSelection().split(/\r?\n/).join('|') === lines.join('|')));
+            results.push(check('⌘C has the selection at once',
+                TerminalHelper.lastSelectedText === terminal.getSelection()));
+
+            SearchHelper.begin();
+            TerminalHelper.lastSelectedText = 'older selection';
+            TerminalHelper.selectAll();
+            results.push(check('find session open : ⌘C does not keep an older selection',
+                TerminalHelper.lastSelectedText === terminal.getSelection()));
+            SearchHelper.end();
+
+            await write('\x1b[?1049h\x1b[Hfull screen program');
+            TerminalHelper.selectAll();
+            results.push(check('alternate buffer : its own screen only',
+                terminal.getSelection() === 'full screen program'));
+            await write('\x1b[?1049l');
+
+            TerminalHelper.clearSelection();
+            return results.every((ok) => ok);
         }
     }
 }

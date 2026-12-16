@@ -1251,8 +1251,33 @@ const TerminalHelper = {
         TerminalHelper.copySelectedText();
     },
 
+    // ⌘A / Edit ▸ Select All (native : WKTermView.selectAll) : scrollback included,
+    // up to the last row that holds text. terminal.selectAll() would also take
+    // the blank rows below the prompt : ⌘C then ⌘V would paste them as line feeds.
     selectAll: function () {
-        terminal.selectAll();
+        const buffer = terminal.buffer.active;
+        let lastRow = buffer.length - 1;
+        while (lastRow >= 0 && buffer.getLine(lastRow).translateToString(true).trim() === '') {
+            lastRow--;
+        }
+
+        if (lastRow < 0) {
+            TerminalHelper.clearSelection();
+            return;
+        }
+
+        // iOS : the handles keep the points of the last touch selection, they would
+        // come back there instead of framing this one :
+        if (!terminalSettings.isMacOS) {
+            selectionHandlesAddon.selectionStart = { row: 0, column: 0 };
+            selectionHandlesAddon.selectionEnd = { row: lastRow, column: terminal.cols - 1 };
+        }
+
+        terminal.selectLines(0, lastRow);
+
+        // Not left to onSelectionChange : it is muted while a find session is open
+        // (#539) and debounced by 500 ms on iOS, ⌘C would copy an older selection :
+        TerminalHelper.lastSelectedText = TerminalHelper.exportSelectedText();
     },
 
     selectScreen: function () {
