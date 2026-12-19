@@ -1,7 +1,7 @@
 # WebSSH Engine
 
 The SSH engine of WebSSH ("Next") is a static library written in Rust. It is built
-from the 158 crates below, each under its own licence, whose texts follow.
+from the 159 crates below, each under its own licence, whose texts follow.
 Where a crate offers a choice of licences, every licence it ships is given.
 
 | Crate | Version | Licence | Source |
@@ -44,7 +44,7 @@ Where a crate offers a choice of licences, every licence it ships is given.
 | der | 0.8.3 | Apache-2.0 OR MIT | https://github.com/RustCrypto/formats |
 | des | 0.9.0 | MIT OR Apache-2.0 | https://github.com/RustCrypto/block-ciphers |
 | digest | 0.11.3 | MIT OR Apache-2.0 | https://github.com/RustCrypto/traits |
-| ecdsa | 0.17.0 | Apache-2.0 OR MIT | https://github.com/RustCrypto/signatures |
+| ecdsa | 0.17.1 | Apache-2.0 OR MIT | https://github.com/RustCrypto/signatures |
 | ed25519 | 3.0.0 | Apache-2.0 OR MIT | https://github.com/RustCrypto/signatures |
 | ed25519-dalek | 3.0.0 | BSD-3-Clause | https://github.com/dalek-cryptography/curve25519-dalek/tree/main/ed25519-dalek |
 | either | 1.19.0 | MIT OR Apache-2.0 | https://github.com/rayon-rs/either |
@@ -93,7 +93,7 @@ Where a crate offers a choice of licences, every licence it ships is given.
 | once_cell | 1.21.4 | MIT OR Apache-2.0 | https://github.com/matklad/once_cell |
 | p256 | 0.14.0 | Apache-2.0 OR MIT | https://github.com/RustCrypto/elliptic-curves |
 | p384 | 0.14.0 | Apache-2.0 OR MIT | https://github.com/RustCrypto/elliptic-curves |
-| p521 | 0.14.0 | Apache-2.0 OR MIT | https://github.com/RustCrypto/elliptic-curves |
+| p521 | 0.14.1 | Apache-2.0 OR MIT | https://github.com/RustCrypto/elliptic-curves |
 | parking_lot_core | 0.9.12 | MIT OR Apache-2.0 | https://github.com/Amanieu/parking_lot |
 | password-hash | 0.6.1 | MIT OR Apache-2.0 | https://github.com/RustCrypto/traits |
 | pbkdf2 | 0.13.0 | MIT OR Apache-2.0 | https://github.com/RustCrypto/password-hashes |
@@ -116,8 +116,8 @@ Where a crate offers a choice of licences, every licence it ships is given.
 | rfc6979 | 0.6.0 | Apache-2.0 OR MIT | https://github.com/RustCrypto/signatures |
 | ring | 0.17.14 | Apache-2.0 AND ISC | https://github.com/briansmith/ring |
 | rsa | 0.10.0 | MIT OR Apache-2.0 | https://github.com/RustCrypto/RSA |
-| russh | 0.66.1 | Apache-2.0 | https://github.com/warp-tech/russh |
-| russh-cryptovec | 0.66.0 | Apache-2.0 | https://github.com/warp-tech/russh |
+| russh | 0.66.2 | Apache-2.0 | https://github.com/warp-tech/russh |
+| russh-cryptovec | 0.66.2 | Apache-2.0 | https://github.com/warp-tech/russh |
 | russh-sftp | 4.0.0 | Apache-2.0 | https://github.com/AspectUnk/russh-sftp |
 | russh-util | 0.66.0 | Apache-2.0 | https://github.com/warp-tech/russh |
 | salsa20 | 0.11.0 | MIT OR Apache-2.0 | https://github.com/RustCrypto/stream-ciphers |
@@ -141,9 +141,10 @@ Where a crate offers a choice of licences, every licence it ships is given.
 | socket2 | 0.6.5 | MIT OR Apache-2.0 | https://github.com/rust-lang/socket2 |
 | spki | 0.8.1 | Apache-2.0 OR MIT | https://github.com/RustCrypto/formats |
 | sponge-cursor | 0.1.0 | MIT OR Apache-2.0 | https://github.com/RustCrypto/utils |
-| ssh-cipher | 0.4.0-rc.0 | Apache-2.0 OR MIT | https://github.com/RustCrypto/SSH |
-| ssh-encoding | 0.4.0-rc.2 | Apache-2.0 OR MIT | https://github.com/RustCrypto/SSH |
-| ssh-key | 0.7.0-rc.13 | Apache-2.0 OR MIT | https://github.com/RustCrypto/SSH |
+| ssh-cipher | 0.4.0 | Apache-2.0 OR MIT | https://github.com/RustCrypto/SSH |
+| ssh-derive | 0.4.2 | Apache-2.0 OR MIT | https://github.com/RustCrypto/SSH |
+| ssh-encoding | 0.4.2 | Apache-2.0 OR MIT | https://github.com/RustCrypto/SSH |
+| ssh-key | 0.7.0 | Apache-2.0 OR MIT | https://github.com/RustCrypto/SSH |
 | subtle | 2.6.1 | BSD-3-Clause | https://github.com/dalek-cryptography/subtle |
 | syn | 2.0.119 | MIT OR Apache-2.0 | https://github.com/dtolnay/syn |
 | syn | 3.0.10 | MIT OR Apache-2.0 | https://github.com/dtolnay/syn |
@@ -169,8 +170,8 @@ These crates ship no licence file; their declared licence applies, whose text is
 given below for the other crates that use it:
 
 - delegate 0.13.5: MIT OR Apache-2.0
-- russh 0.66.1: Apache-2.0
-- russh-cryptovec 0.66.0: Apache-2.0
+- russh 0.66.2: Apache-2.0
+- russh-cryptovec 0.66.2: Apache-2.0
 - russh-util 0.66.0: Apache-2.0
 
 ## Licence texts
@@ -434,7 +435,7 @@ DEALINGS IN THE SOFTWARE.
 
 ### Text 4
 
-Used by: aead 0.6.1, aes 0.9.4, aes-gcm 0.11.1, argon2 0.6.0, base16ct 1.0.0, base64ct 1.8.3, bcrypt-pbkdf 0.11.0, bitflags 2.13.2, blake2 0.11.0, block-buffer 0.12.1, block-padding 0.4.2, blowfish 0.10.0, cbc 0.2.1, cfg-if 1.0.5, chacha20 0.10.2, cipher 0.5.2, cmov 0.5.4, const-oid 0.10.3, cpubits 0.1.1, cpufeatures 0.3.1, crossbeam-utils 0.8.23, crypto-bigint 0.7.11, crypto-common 0.2.2, crypto-primes 0.7.2, ctr 0.10.1, ctutils 0.4.8, curve25519-dalek-derive 0.1.1, der 0.8.3, digest 0.11.3, either 1.19.0, elliptic-curve 0.14.3, ff 0.14.0, flate2 1.1.11, ghash 0.6.0, group 0.14.0, hashbrown 0.14.5, hex-literal 1.1.0, hkdf 0.13.0, hmac 0.13.0, hybrid-array 0.4.15, inout 0.2.6, keccak 0.2.2, lock_api 0.4.14, log 0.4.35, ml-kem 0.3.4, module-lattice 0.2.4, num-bigint 0.5.1, num-integer 0.1.47, num-traits 0.2.19, once_cell 1.21.4, p256 0.14.0, p384 0.14.0, p521 0.14.0, parking_lot_core 0.9.12, password-hash 0.6.1, pbkdf2 0.13.0, pem-rfc7468 1.0.0, phc 0.6.1, pkcs1 0.8.0, pkcs5 0.8.1, pkcs8 0.11.0, poly1305 0.9.1, polyval 0.7.3, primefield 0.14.0, primeorder 0.14.0, rsa 0.10.0, russh-sftp 4.0.0, salsa20 0.11.0, scopeguard 1.2.0, scrypt 0.12.0, sec1 0.8.1, serdect 0.4.3, sha1 0.11.0, sha2 0.11.3, sha3 0.12.0, shake 0.1.0, signature 3.0.0, smallvec 1.16.6, sntrup-kem 0.1.0-rc.0, socket2 0.6.5, spki 0.8.1, sponge-cursor 0.1.0, ssh-cipher 0.4.0-rc.0, ssh-encoding 0.4.0-rc.2, ssh-key 0.7.0-rc.13, universal-hash 0.6.1, wnaf 0.14.1, zeroize 1.9.2, zeroize_derive 1.5.0.
+Used by: aead 0.6.1, aes 0.9.4, aes-gcm 0.11.1, argon2 0.6.0, base16ct 1.0.0, base64ct 1.8.3, bcrypt-pbkdf 0.11.0, bitflags 2.13.2, blake2 0.11.0, block-buffer 0.12.1, block-padding 0.4.2, blowfish 0.10.0, cbc 0.2.1, cfg-if 1.0.5, chacha20 0.10.2, cipher 0.5.2, cmov 0.5.4, const-oid 0.10.3, cpubits 0.1.1, cpufeatures 0.3.1, crossbeam-utils 0.8.23, crypto-bigint 0.7.11, crypto-common 0.2.2, crypto-primes 0.7.2, ctr 0.10.1, ctutils 0.4.8, curve25519-dalek-derive 0.1.1, der 0.8.3, digest 0.11.3, either 1.19.0, elliptic-curve 0.14.3, ff 0.14.0, flate2 1.1.11, ghash 0.6.0, group 0.14.0, hashbrown 0.14.5, hex-literal 1.1.0, hkdf 0.13.0, hmac 0.13.0, hybrid-array 0.4.15, inout 0.2.6, keccak 0.2.2, lock_api 0.4.14, log 0.4.35, ml-kem 0.3.4, module-lattice 0.2.4, num-bigint 0.5.1, num-integer 0.1.47, num-traits 0.2.19, once_cell 1.21.4, p256 0.14.0, p384 0.14.0, p521 0.14.1, parking_lot_core 0.9.12, password-hash 0.6.1, pbkdf2 0.13.0, pem-rfc7468 1.0.0, phc 0.6.1, pkcs1 0.8.0, pkcs5 0.8.1, pkcs8 0.11.0, poly1305 0.9.1, polyval 0.7.3, primefield 0.14.0, primeorder 0.14.0, rsa 0.10.0, russh-sftp 4.0.0, salsa20 0.11.0, scopeguard 1.2.0, scrypt 0.12.0, sec1 0.8.1, serdect 0.4.3, sha1 0.11.0, sha2 0.11.3, sha3 0.12.0, shake 0.1.0, signature 3.0.0, smallvec 1.16.6, sntrup-kem 0.1.0-rc.0, socket2 0.6.5, spki 0.8.1, sponge-cursor 0.1.0, ssh-cipher 0.4.0, ssh-derive 0.4.2, ssh-encoding 0.4.2, ssh-key 0.7.0, universal-hash 0.6.1, wnaf 0.14.1, zeroize 1.9.2, zeroize_derive 1.5.0.
 
 ```text
                               Apache License
@@ -740,7 +741,7 @@ DEALINGS IN THE SOFTWARE.
 
 ### Text 8
 
-Used by: argon2 0.6.0, crypto-bigint 0.7.11, phc 0.6.1, pkcs1 0.8.0, pkcs5 0.8.1, scrypt 0.12.0, sec1 0.8.1, spki 0.8.1, ssh-encoding 0.4.0-rc.2, ssh-key 0.7.0-rc.13.
+Used by: argon2 0.6.0, crypto-bigint 0.7.11, phc 0.6.1, pkcs1 0.8.0, pkcs5 0.8.1, scrypt 0.12.0, sec1 0.8.1, spki 0.8.1, ssh-encoding 0.4.2, ssh-key 0.7.0.
 
 ```text
 Copyright (c) 2021-2026 The RustCrypto Project Developers
@@ -1232,7 +1233,7 @@ DEALINGS IN THE SOFTWARE.
 
 ### Text 24
 
-Used by: cpubits 0.1.1, ssh-cipher 0.4.0-rc.0.
+Used by: cpubits 0.1.1, ssh-cipher 0.4.0.
 
 ```text
 Copyright (c) 2023-2026 The RustCrypto Project Developers
@@ -1980,7 +1981,7 @@ DEALINGS IN THE SOFTWARE.
 
 ### Text 37
 
-Used by: ecdsa 0.17.0, ed25519 3.0.0, rfc6979 0.6.0.
+Used by: ecdsa 0.17.1, ed25519 3.0.0, rfc6979 0.6.0.
 
 ```text
                               Apache License
@@ -2188,7 +2189,7 @@ limitations under the License.
 
 ### Text 38
 
-Used by: ecdsa 0.17.0, ed25519 3.0.0, rfc6979 0.6.0, signature 3.0.0.
+Used by: ecdsa 0.17.1, ed25519 3.0.0, rfc6979 0.6.0, signature 3.0.0.
 
 ```text
 Copyright (c) 2018-2026 RustCrypto Developers
@@ -2287,7 +2288,7 @@ DEALINGS IN THE SOFTWARE.
 
 ### Text 41
 
-Used by: elliptic-curve 0.14.3, p256 0.14.0, p521 0.14.0, password-hash 0.6.1.
+Used by: elliptic-curve 0.14.3, p256 0.14.0, p521 0.14.1, password-hash 0.6.1.
 
 ```text
 Copyright (c) 2020-2026 RustCrypto Developers
@@ -5342,6 +5343,38 @@ SOFTWARE.
 
 ### Text 95
 
+Used by: ssh-derive 0.4.2.
+
+```text
+Copyright (c) 2024-2026 The RustCrypto Project Developers
+
+Permission is hereby granted, free of charge, to any
+person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the
+Software without restriction, including without
+limitation the rights to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software
+is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice
+shall be included in all copies or substantial portions
+of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
+ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
+TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
+SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
+```
+
+### Text 96
+
 Used by: subtle 2.6.1.
 
 ```text
@@ -5376,7 +5409,7 @@ NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
 SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE. 
 ```
 
-### Text 96
+### Text 97
 
 Used by: tokio 1.54.1, tokio-util 0.7.20.
 
@@ -5404,7 +5437,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### Text 97
+### Text 98
 
 Used by: tokio-macros 2.7.2.
 
@@ -5433,7 +5466,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### Text 98
+### Text 99
 
 Used by: tokio-socks 0.5.3.
 
@@ -5461,7 +5494,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### Text 99
+### Text 100
 
 Used by: typenum 1.20.1.
 
@@ -5469,7 +5502,7 @@ Used by: typenum 1.20.1.
 MIT OR Apache-2.0
 ```
 
-### Text 100
+### Text 101
 
 Used by: typenum 1.20.1.
 
@@ -5677,7 +5710,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ```
 
-### Text 101
+### Text 102
 
 Used by: typenum 1.20.1.
 
@@ -5705,7 +5738,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### Text 102
+### Text 103
 
 Used by: unicode-ident 1.0.27.
 
@@ -5751,7 +5784,7 @@ dealings in these Data Files or Software without prior written
 authorization of the copyright holder.
 ```
 
-### Text 103
+### Text 104
 
 Used by: universal-hash 0.6.1.
 
@@ -5783,7 +5816,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### Text 104
+### Text 105
 
 Used by: untrusted 0.9.0.
 
@@ -5803,7 +5836,7 @@ Used by: untrusted 0.9.0.
 // OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 ```
 
-### Text 105
+### Text 106
 
 Used by: wnaf 0.14.1.
 
@@ -5836,7 +5869,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### Text 106
+### Text 107
 
 Used by: zerocopy 0.8.52.
 
@@ -6044,7 +6077,7 @@ Used by: zerocopy 0.8.52.
    limitations under the License.
 ```
 
-### Text 107
+### Text 108
 
 Used by: zerocopy 0.8.52.
 
@@ -6075,7 +6108,7 @@ THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
-### Text 108
+### Text 109
 
 Used by: zerocopy 0.8.52.
 
@@ -6107,7 +6140,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### Text 109
+### Text 110
 
 Used by: zlib-rs 0.6.9.
 
