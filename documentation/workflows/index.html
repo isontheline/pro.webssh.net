@@ -4897,7 +4897,7 @@
 <li><strong>Host of each item</strong>: the server each incoming item comes from. Use it after a node that already ran on servers.</li>
 <li><strong>Session the run came from</strong>: the saved host of the terminal the workflow was started from.</li>
 </ul>
-<p>A workflow opens <strong>its own connections</strong>, a few servers at a time, and closes them when it ends: these nodes never type in your open terminals. Only the nodes of the <strong>Terminal</strong> family work in them. Jump hosts are followed. When a server asks for a password, a passphrase or a host key confirmation, the usual connection sheet is shown.</p>
+<p>A workflow opens <strong>its own connections</strong>, a few servers at a time, and closes them when it ends: these nodes never type in your open terminals. Only the nodes of the <strong>Terminal</strong> family work in them. Jump hosts are followed. When a server asks for a password, a passphrase or a host key confirmation, the usual connection sheet is shown. Since WebSSH 34.2, with the Next SSH engine, the <code>SetEnv</code> variables of the <a href="/documentation/help/SSH/ssh-config-file/">SSH Config File</a> are sent with the commands run on these connections.</p>
 <h2 id="run-a-workflow">Run a workflow</h2>
 <p>The <strong>Run</strong> button of the editor starts the workflow. When it has several triggers, or when its trigger asks for values, a sheet asks first. To start from one trigger without being asked which, choose <strong>Run from this trigger</strong> in the menu of that trigger (long press or right click), or in its settings.</p>
 <p>On the canvas, the run is read on the nodes:</p>
@@ -4980,7 +4980,7 @@
   <small>
     
       Last update:
-      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date">December 2, 2026</span>
+      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date">December 23, 2026</span>
       
     
   </small>

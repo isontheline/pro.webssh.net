@@ -4412,7 +4412,7 @@
 <tr>
 <td><a href="https://man.openbsd.org/cgi-bin/man.cgi/OpenBSD-current/man5/ssh_config.5#SetEnv">SetEnv</a></td>
 <td>String</td>
-<td>Environment variable to set</td>
+<td>Environment variable to set. Sent when a terminal session opens and, since 34.2 with the Next SSH engine, with the commands of <a href="/documentation/help/howtos/run-snippet-on-multiple-hosts/">Run on Hosts</a> and of the SSH nodes of the <a href="/documentation/workflows/">Workflows</a>. The server only takes the variables its <code>AcceptEnv</code> allows</td>
 <td>23.6</td>
 <td><code>SetEnv MY_ENV="Awesome!"</code></td>
 </tr>
@@ -4630,7 +4630,7 @@ This allows advanced matching beyond the standard <code>*</code> and <code>?</co
   <small>
     
       Last update:
-      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date">December 9, 2026</span>
+      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date">December 23, 2026</span>
       
     
   </small>
