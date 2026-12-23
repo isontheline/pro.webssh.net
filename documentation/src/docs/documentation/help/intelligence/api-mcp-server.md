@@ -28,8 +28,8 @@ This feature is only available on macOS.
 * ✅ Send Commands to Terminal
 * ✅ Run a command in the background on an open SSH session (output and exit status, nothing typed in the terminal)
 * ✅ Capture the terminal as an image (PNG or JPEG)
-* ✅ List directories, read text files and download files on the server of an open SSH session (SCP over the existing connection)
-* ✅ Write, upload (from ~/Downloads), create, move, chmod and delete files on that server, each with your approval
+* ✅ List directories, read text files and download files or whole folders on the server of an open SSH session (SCP over the existing connection)
+* ✅ Write, upload (files or whole folders, from ~/Downloads and from the [local folders](#local-folders) you choose), create, move, chmod and delete files on that server, each with your approval
 * ✅ Retrieve your IP Addresses
 * ✅ Make DNS Lookup
 * ✅ Make Whois Requests
@@ -97,8 +97,8 @@ Every action an assistant takes on your sessions belongs to a family, and each f
 - **Terminal commands**: typed into the visible terminal, as if you had typed them.
 - **Background commands**: run on a separate channel of the session you already opened, nothing appears in the terminal, and the assistant gets the output and the exit status. WebSSH never opens a connection for it, and refuses it on mosh, Telnet and jump-host sessions. Outputs above 16 KB are written to `~/Downloads/WebSSH/<session>/` and the assistant receives the path and a preview.
 - **Reading the terminal**: the screen as text, or as a screenshot. **Once you let a command through in a tab, reading that tab is allowed for the rest of the session**, since seeing the result is the natural next step; a read with no command before it still asks. When you deny a read, the assistant still gets the session's name and state, with a note saying the screen was not shared. Listing your open sessions (names and identifiers only) never asks.
-- **Reading files**: listing a directory, reading a text file or downloading a file on the server of an open SSH session, over that session (SCP on the existing connection, nothing new is opened). Small text files come back to the assistant directly; larger ones and downloads land in `~/Downloads/WebSSH/<session>/`, never overwriting an existing file.
-- **Writing files**: write a text file the assistant composed, upload a file from your `~/Downloads` folder (the one local folder WebSSH can read), create a folder, rename or move, chmod.
+- **Reading files**: listing a directory, reading a text file or downloading a file or a whole folder on the server of an open SSH session, over that session (SCP on the existing connection, nothing new is opened). Small text files come back to the assistant directly; larger ones and downloads land in `~/Downloads/WebSSH/<session>/`, never overwriting an existing file, unless the assistant names a destination inside one of your [local folders](#local-folders).
+- **Writing files**: write a text file the assistant composed, upload a file or a whole folder from `~/Downloads` or from one of your [local folders](#local-folders), create a folder, rename or move, chmod.
 - **Deleting files**: files and folders; a non-empty folder needs an explicit recursive request, and the sheet shows the command in red. WebSSH refuses to delete `/` or your home itself.
 - **Reading workflows**: the nodes of one [workflow](/documentation/workflows/) with their settings: commands, targets, references. **Secrets are never included**: the assistant only learns that one is set. The sheet names the workflow and lists its nodes, and "Always for this workflow" stops asking for that workflow until WebSSH quits. Listing your workflows (names and sizes only) and reading the catalogue of nodes never ask.
 - **Changing workflows**: the assistant sends a workflow back with its changes: nodes added, removed or edited, links, settings, the name. The sheet lists what changes, node by node, and **Show on the canvas** opens the workflow as it would become. An assistant can neither set nor read a secret, and can neither create nor delete a workflow. After a change, the workflow asks you to check it before its next run, and its previous state stays in its [versions](/documentation/workflows/#versions), where the new one reads "Edited by" the assistant. With the editor open on that workflow the change shows at once, and Undo takes it back. Checking a change without storing it never asks. Along with what keeps a workflow from running, the assistant is told what will run but probably not as meant: a command on "the host of each item" with nothing before it that runs on a host, a reference to a node that comes later, a value no trigger asks for.
@@ -107,6 +107,17 @@ Every action an assistant takes on your sessions belongs to a family, and each f
 - **Reading the inventory**: the names, addresses, groups and tags of the saved hosts a workflow can run on. Never a password, a key nor a user name.
 
 Every one of these actions is listed in the session's journal (**History** > **Assistants**), and commands leave a marker in the session recording.
+
+### Local folders
+WebSSH is a sandboxed application: on your Mac it can only read your Downloads folder and the folders you choose yourself in the macOS folder picker. The **Local Folders** card of the **AI Assistants** screen, under **Permissions**, is the list of the folders you gave to assistants. It is kept on this Mac only.
+
+- `~/Downloads` is always there, for uploads and for downloads.
+- **Give Access to a Folder…** adds one or several folders. A folder you add is **Upload only**: an assistant can send its files to your servers, and nothing is written into it. Set it to **Upload and download** to let an assistant save downloads there.
+- A folder you renamed or moved is followed. One that cannot be reached any more shows **Locate…**. **Remove from List**, in the context menu of a row, forgets the folder and deletes nothing.
+
+When an assistant asks for a file in a folder that is not in the list, WebSSH shows a sheet with the path and **Give Access to a Folder…**: the folder picker opens at that place, the folder you choose joins the list, and the assistant is told to ask again. **Deny** refuses, and the assistant is told which folders it can use.
+
+A whole folder can be sent or received, with everything below it. By default only what is missing or newer on the other side is transferred, so sending the same folder again only sends what changed; an assistant can ask for another mode (everything, missing files only, newer files only). Before a folder is sent, the approval sheet shows how many files it holds and their total size. A download without a destination still goes to `~/Downloads/WebSSH/<session>/`; with a destination inside an **Upload and download** folder, a file that is already there is replaced, and the sheet says so. While a transfer runs, the session shows a progress indicator in the sidebar.
 
 ### Ask an assistant from a session
 On the Mac, when an assistant app is installed, a ✦ button sits in the terminal bar next to Snippets. It asks what you want (explain the screen, summarize the last output, why the last command failed, suggest a command…), lets you pick the app (Claude chat, Claude Code, Codex, OpenCode or Cursor; the ones connected right now are marked), and opens it with your question and the session's identity in the composer. Nothing is sent until you press Enter there, and the assistant reads the session through WebSSH.
