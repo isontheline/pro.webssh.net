@@ -20,7 +20,7 @@ To use deep linking, you need to create a link with the following format:
 ssh://username@host:port
 ```
 
-Username and host are mandatory, port is optional. If you don't specify a port, WebSSH will use the default port (22).
+Host is mandatory, username and port are optional. If you don't specify a port, WebSSH will use the default port (22). Without a username (`ssh://host`), WebSSH [asks for the user](ask-user-at-connection.md) before connecting[^1].
 
 ## Advanced usage
 You can also specify some options to customize the connection. Here is the list of available options:
@@ -70,3 +70,5 @@ webssh://provision?url=https%3A%2F%2Fexample.com%2Fwebssh-connections.json
 ```
 
 See [Provision Connections from a URL](/documentation/help/howtos/provision-connections-from-url/).
+
+[^1]: A link without a username requires WebSSH 34.2 or later; earlier versions refuse it.

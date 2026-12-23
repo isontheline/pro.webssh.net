@@ -40,7 +40,7 @@ Each host connection is closed as soon as its command ends: nothing stays open o
 
 ## How hosts are connected
 
-Every host goes through the same pipeline as a terminal session: `ssh_config` overrides, private keys, jump hosts, port knocking, DNS strategy… Connections are established **one after the other** — so that a password or host key prompt never collides with another one — and the commands then run **in parallel**, up to the number of hosts you chose. A prompt (unknown host key, missing password, challenge) is shown for the host that needs it; cancelling it marks that host as *Cancelled* and the run goes on with the others.
+Every host goes through the same pipeline as a terminal session: `ssh_config` overrides, private keys, jump hosts, port knocking, DNS strategy… Connections are established **one after the other** — so that a password or host key prompt never collides with another one — and the commands then run **in parallel**, up to the number of hosts you chose. A prompt (unknown host key, missing user or password, challenge) is shown for the host that needs it; cancelling it marks that host as *Cancelled* and the run goes on with the others.
 
 ## Limits
 
