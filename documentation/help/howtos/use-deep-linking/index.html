@@ -1851,6 +1851,20 @@
   
   
     <li class="md-nav__item">
+      <a href="../ask-user-at-connection/" class="md-nav__link">
+        Ask for the User at Connection
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../automatic-database-backups/" class="md-nav__link">
         Automatic Database Backups
       </a>
@@ -2296,17 +2310,17 @@
       
       
       
-      <input class="md-nav__toggle md-toggle " data-md-toggle="__nav_3_13_5_28" type="checkbox" id="__nav_3_13_5_28" >
+      <input class="md-nav__toggle md-toggle " data-md-toggle="__nav_3_13_5_29" type="checkbox" id="__nav_3_13_5_29" >
       
       
       
-        <label class="md-nav__link" for="__nav_3_13_5_28" tabindex="0" aria-expanded="false">
+        <label class="md-nav__link" for="__nav_3_13_5_29" tabindex="0" aria-expanded="false">
           SFTP
           <span class="md-nav__icon md-icon"></span>
         </label>
       
       <nav class="md-nav" aria-label="SFTP" data-md-level="4">
-        <label class="md-nav__title" for="__nav_3_13_5_28">
+        <label class="md-nav__title" for="__nav_3_13_5_29">
           <span class="md-nav__icon md-icon"></span>
           SFTP
         </label>
@@ -2400,17 +2414,17 @@
       
       
       
-      <input class="md-nav__toggle md-toggle " data-md-toggle="__nav_3_13_5_29" type="checkbox" id="__nav_3_13_5_29" >
+      <input class="md-nav__toggle md-toggle " data-md-toggle="__nav_3_13_5_30" type="checkbox" id="__nav_3_13_5_30" >
       
       
       
-        <label class="md-nav__link" for="__nav_3_13_5_29" tabindex="0" aria-expanded="false">
+        <label class="md-nav__link" for="__nav_3_13_5_30" tabindex="0" aria-expanded="false">
           SSH
           <span class="md-nav__icon md-icon"></span>
         </label>
       
       <nav class="md-nav" aria-label="SSH" data-md-level="4">
-        <label class="md-nav__title" for="__nav_3_13_5_29">
+        <label class="md-nav__title" for="__nav_3_13_5_30">
           <span class="md-nav__icon md-icon"></span>
           SSH
         </label>
@@ -2532,17 +2546,17 @@
       
       
       
-      <input class="md-nav__toggle md-toggle " data-md-toggle="__nav_3_13_5_30" type="checkbox" id="__nav_3_13_5_30" >
+      <input class="md-nav__toggle md-toggle " data-md-toggle="__nav_3_13_5_31" type="checkbox" id="__nav_3_13_5_31" >
       
       
       
-        <label class="md-nav__link" for="__nav_3_13_5_30" tabindex="0" aria-expanded="false">
+        <label class="md-nav__link" for="__nav_3_13_5_31" tabindex="0" aria-expanded="false">
           mashREPL
           <span class="md-nav__icon md-icon"></span>
         </label>
       
       <nav class="md-nav" aria-label="mashREPL" data-md-level="4">
-        <label class="md-nav__title" for="__nav_3_13_5_30">
+        <label class="md-nav__title" for="__nav_3_13_5_31">
           <span class="md-nav__icon md-icon"></span>
           mashREPL
         </label>
@@ -2650,17 +2664,17 @@
       
       
       
-      <input class="md-nav__toggle md-toggle " data-md-toggle="__nav_3_13_5_31" type="checkbox" id="__nav_3_13_5_31" >
+      <input class="md-nav__toggle md-toggle " data-md-toggle="__nav_3_13_5_32" type="checkbox" id="__nav_3_13_5_32" >
       
       
       
-        <label class="md-nav__link" for="__nav_3_13_5_31" tabindex="0" aria-expanded="false">
+        <label class="md-nav__link" for="__nav_3_13_5_32" tabindex="0" aria-expanded="false">
           Tmux
           <span class="md-nav__icon md-icon"></span>
         </label>
       
       <nav class="md-nav" aria-label="Tmux" data-md-level="4">
-        <label class="md-nav__title" for="__nav_3_13_5_31">
+        <label class="md-nav__title" for="__nav_3_13_5_32">
           <span class="md-nav__icon md-icon"></span>
           Tmux
         </label>
@@ -4426,7 +4440,7 @@
 <p>To use deep linking, you need to create a link with the following format:</p>
 <div class="highlight"><pre><span></span><code>ssh://username@host:port
 </code></pre></div>
-<p>Username and host are mandatory, port is optional. If you don't specify a port, WebSSH will use the default port (22).</p>
+<p>Host is mandatory, username and port are optional. If you don't specify a port, WebSSH will use the default port (22). Without a username (<code>ssh://host</code>), WebSSH <a href="../ask-user-at-connection/">asks for the user</a> before connecting<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup>.</p>
 <h2 id="advanced-usage">Advanced usage</h2>
 <p>You can also specify some options to customize the connection. Here is the list of available options:</p>
 <table>
@@ -4493,13 +4507,21 @@
 <div class="highlight"><pre><span></span><code>webssh://provision?url=https%3A%2F%2Fexample.com%2Fwebssh-connections.json
 </code></pre></div>
 <p>See <a href="/documentation/help/howtos/provision-connections-from-url/">Provision Connections from a URL</a>.</p>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:1">
+<p>A link without a username requires WebSSH 34.2 or later; earlier versions refuse it.&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
+</ol>
+</div>
 
   <hr>
 <div class="md-source-file">
   <small>
     
       Last update:
-      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date">November 11, 2026</span>
+      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date">December 23, 2026</span>
       
     
   </small>

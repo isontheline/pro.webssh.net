@@ -1850,6 +1850,20 @@
   
   
     <li class="md-nav__item">
+      <a href="../ask-user-at-connection/" class="md-nav__link">
+        Ask for the User at Connection
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../automatic-database-backups/" class="md-nav__link">
         Automatic Database Backups
       </a>
@@ -2295,17 +2309,17 @@
       
       
       
-      <input class="md-nav__toggle md-toggle " data-md-toggle="__nav_3_13_5_28" type="checkbox" id="__nav_3_13_5_28" >
+      <input class="md-nav__toggle md-toggle " data-md-toggle="__nav_3_13_5_29" type="checkbox" id="__nav_3_13_5_29" >
       
       
       
-        <label class="md-nav__link" for="__nav_3_13_5_28" tabindex="0" aria-expanded="false">
+        <label class="md-nav__link" for="__nav_3_13_5_29" tabindex="0" aria-expanded="false">
           SFTP
           <span class="md-nav__icon md-icon"></span>
         </label>
       
       <nav class="md-nav" aria-label="SFTP" data-md-level="4">
-        <label class="md-nav__title" for="__nav_3_13_5_28">
+        <label class="md-nav__title" for="__nav_3_13_5_29">
           <span class="md-nav__icon md-icon"></span>
           SFTP
         </label>
@@ -2399,17 +2413,17 @@
       
       
       
-      <input class="md-nav__toggle md-toggle " data-md-toggle="__nav_3_13_5_29" type="checkbox" id="__nav_3_13_5_29" >
+      <input class="md-nav__toggle md-toggle " data-md-toggle="__nav_3_13_5_30" type="checkbox" id="__nav_3_13_5_30" >
       
       
       
-        <label class="md-nav__link" for="__nav_3_13_5_29" tabindex="0" aria-expanded="false">
+        <label class="md-nav__link" for="__nav_3_13_5_30" tabindex="0" aria-expanded="false">
           SSH
           <span class="md-nav__icon md-icon"></span>
         </label>
       
       <nav class="md-nav" aria-label="SSH" data-md-level="4">
-        <label class="md-nav__title" for="__nav_3_13_5_29">
+        <label class="md-nav__title" for="__nav_3_13_5_30">
           <span class="md-nav__icon md-icon"></span>
           SSH
         </label>
@@ -2531,17 +2545,17 @@
       
       
       
-      <input class="md-nav__toggle md-toggle " data-md-toggle="__nav_3_13_5_30" type="checkbox" id="__nav_3_13_5_30" >
+      <input class="md-nav__toggle md-toggle " data-md-toggle="__nav_3_13_5_31" type="checkbox" id="__nav_3_13_5_31" >
       
       
       
-        <label class="md-nav__link" for="__nav_3_13_5_30" tabindex="0" aria-expanded="false">
+        <label class="md-nav__link" for="__nav_3_13_5_31" tabindex="0" aria-expanded="false">
           mashREPL
           <span class="md-nav__icon md-icon"></span>
         </label>
       
       <nav class="md-nav" aria-label="mashREPL" data-md-level="4">
-        <label class="md-nav__title" for="__nav_3_13_5_30">
+        <label class="md-nav__title" for="__nav_3_13_5_31">
           <span class="md-nav__icon md-icon"></span>
           mashREPL
         </label>
@@ -2649,17 +2663,17 @@
       
       
       
-      <input class="md-nav__toggle md-toggle " data-md-toggle="__nav_3_13_5_31" type="checkbox" id="__nav_3_13_5_31" >
+      <input class="md-nav__toggle md-toggle " data-md-toggle="__nav_3_13_5_32" type="checkbox" id="__nav_3_13_5_32" >
       
       
       
-        <label class="md-nav__link" for="__nav_3_13_5_31" tabindex="0" aria-expanded="false">
+        <label class="md-nav__link" for="__nav_3_13_5_32" tabindex="0" aria-expanded="false">
           Tmux
           <span class="md-nav__icon md-icon"></span>
         </label>
       
       <nav class="md-nav" aria-label="Tmux" data-md-level="4">
-        <label class="md-nav__title" for="__nav_3_13_5_31">
+        <label class="md-nav__title" for="__nav_3_13_5_32">
           <span class="md-nav__icon md-icon"></span>
           Tmux
         </label>
@@ -4440,7 +4454,7 @@
 </ul>
 <p>Each host connection is closed as soon as its command ends: nothing stays open once the report is complete.</p>
 <h2 id="how-hosts-are-connected">How hosts are connected</h2>
-<p>Every host goes through the same pipeline as a terminal session: <code>ssh_config</code> overrides, private keys, jump hosts, port knocking, DNS strategy… Connections are established <strong>one after the other</strong> — so that a password or host key prompt never collides with another one — and the commands then run <strong>in parallel</strong>, up to the number of hosts you chose. A prompt (unknown host key, missing password, challenge) is shown for the host that needs it; cancelling it marks that host as <em>Cancelled</em> and the run goes on with the others.</p>
+<p>Every host goes through the same pipeline as a terminal session: <code>ssh_config</code> overrides, private keys, jump hosts, port knocking, DNS strategy… Connections are established <strong>one after the other</strong> — so that a password or host key prompt never collides with another one — and the commands then run <strong>in parallel</strong>, up to the number of hosts you chose. A prompt (unknown host key, missing user or password, challenge) is shown for the host that needs it; cancelling it marks that host as <em>Cancelled</em> and the run goes on with the others.</p>
 <h2 id="limits">Limits</h2>
 <ul>
 <li><strong>No terminal, no PTY</strong>: the command runs on an SSH <em>exec</em> channel. Interactive programs (<code>top</code>, <code>vim</code>, <code>tmux</code>…), <code>sudo</code> asking for a password and any prompt will block until the timeout. Prefer <code>sudo -n</code>, <code>apt-get -y</code>, <code>DEBIAN_FRONTEND=noninteractive</code>… or set up <code>NOPASSWD</code> in <code>sudoers</code>.</li>
@@ -4459,7 +4473,7 @@
   <small>
     
       Last update:
-      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date">October 6, 2026</span>
+      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date">December 23, 2026</span>
       
     
   </small>
