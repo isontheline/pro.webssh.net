@@ -167,7 +167,7 @@ The nodes that work on servers have a **Run on** setting:
 * **Host of each item**: the server each incoming item comes from. Use it after a node that already ran on servers.
 * **Session the run came from**: the saved host of the terminal the workflow was started from.
 
-A workflow opens **its own connections**, a few servers at a time, and closes them when it ends: these nodes never type in your open terminals. Only the nodes of the **Terminal** family work in them. Jump hosts are followed. When a server asks for a password, a passphrase or a host key confirmation, the usual connection sheet is shown.
+A workflow opens **its own connections**, a few servers at a time, and closes them when it ends: these nodes never type in your open terminals. Only the nodes of the **Terminal** family work in them. Jump hosts are followed. When a server asks for a password, a passphrase or a host key confirmation, the usual connection sheet is shown. Since WebSSH 34.2, with the Next SSH engine, the `SetEnv` variables of the [SSH Config File](/documentation/help/SSH/ssh-config-file/) are sent with the commands run on these connections.
 
 ## Run a workflow
 The **Run** button of the editor starts the workflow. When it has several triggers, or when its trigger asks for values, a sheet asks first. To start from one trigger without being asked which, choose **Run from this trigger** in the menu of that trigger (long press or right click), or in its settings.

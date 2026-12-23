@@ -42,6 +42,8 @@ Each host connection is closed as soon as its command ends: nothing stays open o
 
 Every host goes through the same pipeline as a terminal session: `ssh_config` overrides, private keys, jump hosts, port knocking, DNS strategy… Connections are established **one after the other** — so that a password or host key prompt never collides with another one — and the commands then run **in parallel**, up to the number of hosts you chose. A prompt (unknown host key, missing user or password, challenge) is shown for the host that needs it; cancelling it marks that host as *Cancelled* and the run goes on with the others.
 
+Since WebSSH 34.2, the `SetEnv` variables of the [SSH Config File](../SSH/ssh-config-file.md) are sent with the command, as they are when a terminal session opens: `SetEnv LC_CTYPE=C.UTF-8` gives the command a UTF-8 locale on a server whose default one is not. This needs the **Next** SSH engine, which is the default one, and a server that accepts the variable (`AcceptEnv` in its `sshd_config`).
+
 ## Limits
 
 * **No terminal, no PTY**: the command runs on an SSH *exec* channel. Interactive programs (`top`, `vim`, `tmux`…), `sudo` asking for a password and any prompt will block until the timeout. Prefer `sudo -n`, `apt-get -y`, `DEBIAN_FRONTEND=noninteractive`… or set up `NOPASSWD` in `sudoers`.

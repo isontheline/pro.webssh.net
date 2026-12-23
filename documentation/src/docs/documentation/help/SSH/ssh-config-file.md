@@ -38,7 +38,7 @@ In order to edit the WebSSH SSH Config File just need to :
 | [MACs](https://man.openbsd.org/cgi-bin/man.cgi/OpenBSD-current/man5/ssh_config.5#MACs) | String | List of MACs to use. Comma separated | 27.4 | [See MACs](/documentation/help/SSH/supported-algorithms/#macs)  |
 | [Port](https://man.openbsd.org/cgi-bin/man.cgi/OpenBSD-current/man5/ssh_config.5#Port) | Integer | Connection port | 20.6 | `Port 2222` |
 | [RemoteCommand](https://man.openbsd.org/cgi-bin/man.cgi/OpenBSD-current/man5/ssh_config.5#RemoteCommand) | String | The command to launch instead of requesting a default Shell | 20.6 | `RemoteCommand /bin/bash` |
-| [SetEnv](https://man.openbsd.org/cgi-bin/man.cgi/OpenBSD-current/man5/ssh_config.5#SetEnv) | String | Environment variable to set | 23.6 | `SetEnv MY_ENV="Awesome!"` |
+| [SetEnv](https://man.openbsd.org/cgi-bin/man.cgi/OpenBSD-current/man5/ssh_config.5#SetEnv) | String | Environment variable to set. Sent when a terminal session opens and, since 34.2 with the Next SSH engine, with the commands of [Run on Hosts](/documentation/help/howtos/run-snippet-on-multiple-hosts/) and of the SSH nodes of the [Workflows](/documentation/workflows/). The server only takes the variables its `AcceptEnv` allows | 23.6 | `SetEnv MY_ENV="Awesome!"` |
 | [User](https://man.openbsd.org/cgi-bin/man.cgi/OpenBSD-current/man5/ssh_config.5#User) | String | Connection user | 20.6 | `User myuser` |
 
 ## Host Patterns
