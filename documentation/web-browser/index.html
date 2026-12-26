@@ -475,6 +475,27 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#pop-up-windows" class="md-nav__link">
+    Pop-up windows
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#links-opening-a-new-window" class="md-nav__link">
+    Links opening a new window
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#messages-displayed-by-a-page" class="md-nav__link">
+    Messages displayed by a page
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2337,6 +2358,20 @@
     <li class="md-nav__item">
       <a href="../help/howtos/SFTP/startup-folder-path/" class="md-nav__link">
         Startup Folder / Path
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../help/howtos/SFTP/syntax-highlighting-file-types/" class="md-nav__link">
+        Syntax highlighting for your own file types
       </a>
     </li>
   
@@ -4334,6 +4369,27 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#pop-up-windows" class="md-nav__link">
+    Pop-up windows
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#links-opening-a-new-window" class="md-nav__link">
+    Links opening a new window
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#messages-displayed-by-a-page" class="md-nav__link">
+    Messages displayed by a page
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -4365,6 +4421,55 @@
 </li>
 <li>Use the navigation address bar to access your websites through your SSH server</li>
 </ol>
+<h2 id="pop-up-windows">Pop-up windows</h2>
+<p>Some websites open a second window: a sign-in window, a remote console next to an admin interface...</p>
+<ul>
+<li>When you tap a link or a button that asks for a new window, WebSSH follows the "Links Opening a New Window" setting described below. By default it asks you where to open it.</li>
+<li>A pop-up window a page tries to open by itself, without a tap, is blocked. A small button then appears in the address bar. It opens a menu:<ul>
+<li>"Open in New Tab" or "Open in New Window" (Mac and iPad) opens the blocked address as an ordinary page</li>
+<li>"Always Allow for This Site" lets this website ask for its windows by itself from now on; they then follow the "Links Opening a New Window" setting</li>
+<li>"Never Allow for This Site" blocks them without showing the button again</li>
+<li>"Ignore" only removes the button</li>
+</ul>
+</li>
+<li>A pop-up window keeps the context of the page that opened it: same SSH tunnel, same standard or private session.</li>
+</ul>
+<div class="admonition tip">
+<p class="admonition-title">A sign-in window does not complete?</p>
+<p>A sign-in window has to stay connected to the page that opened it. Set "Links Opening a New Window" to "New Tab", then tap the sign-in button of the website again.</p>
+</div>
+<p>The websites you allowed or refused are listed in the <code>•••</code> menu &gt; "Privacy &amp; Security" &gt; "Pop-up Windows". Long press (iOS) or right click (macOS) a website to delete it: it will ask again. In a private session, your choice is only kept until the session ends.</p>
+<h2 id="links-opening-a-new-window">Links opening a new window</h2>
+<p>Some links and buttons ask to open a new window. By default WebSSH asks you where to open them. You can change that in the <code>•••</code> menu &gt; "Settings" &gt; "Links Opening a New Window":</p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>In Place</td>
+<td>The link replaces the current page</td>
+</tr>
+<tr>
+<td>New Tab</td>
+<td>The link opens in a new tab, the current page stays open and the two pages stay connected</td>
+</tr>
+<tr>
+<td>Ask</td>
+<td>WebSSH asks where to open the link each time (default)</td>
+</tr>
+<tr>
+<td>Refuse</td>
+<td>The link is not opened at all; a short message above the navigation bar says so</td>
+</tr>
+</tbody>
+</table>
+<h2 id="messages-displayed-by-a-page">Messages displayed by a page</h2>
+<p>The message, confirmation and text boxes a website displays by itself are shown by WebSSH, with the name of the website as their title.</p>
+<p>If a page keeps displaying boxes, the second one comes with a "Don't show more messages from this page" checkbox. Once ticked, the boxes of that page are no longer displayed until you leave or reload it.</p>
 <div class="footnote">
 <hr />
 <ol>
@@ -4379,7 +4484,7 @@
   <small>
     
       Last update:
-      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date">September 28, 2026</span>
+      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date">December 26, 2026</span>
       
     
   </small>
