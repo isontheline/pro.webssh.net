@@ -29,7 +29,7 @@ Best for files your user can write, and for anything longer than a few lines.
 With an external keyboard the editor supports search and replace (**Cmd-F**, **Cmd-Option-F** to replace, **Alt-G** to jump to a line). See [Search and replace in the SFTP editor](/documentation/help/howtos/SFTP/search-replace-text-editor/).
 
 !!! tip "Skip the “Are you sure to edit?” prompt for your usual extensions"
-    Add `#!SFTPTextEditorDefaultFileExtensions .conf,.env,.yml,.json` to your [WebSSH SSH Config File](/documentation/help/SSH/ssh-config-file/). Files with those extensions open directly in the editor.
+    Add `#!SFTPTextEditorDefaultFileExtensions .conf,.env,.yml,.json` to your [WebSSH SSH Config File](/documentation/help/SSH/ssh-config-file/). Files with those extensions open directly in the editor. The list replaces the built-in one, so repeat the usual extensions you still want. Since WebSSH 34.2 you can also give an extension its own [syntax highlighting](/documentation/help/howtos/SFTP/syntax-highlighting-file-types/), which opens its files directly as well.
 
 ??? warning "Files owned by root"
     SFTP runs with the permissions of the user you log in as. If the file belongs to root and your user cannot write it, use option 2 or 3 with `sudo`, or copy the file to your home directory, edit it there, then `sudo cp` it back. Since WebSSH 34.0, with [WebSSH PRO](/documentation/pricing/), the SFTP browser itself can work as root: see [SFTP with sudo](/documentation/help/howtos/SFTP/sftp-with-sudo/).
