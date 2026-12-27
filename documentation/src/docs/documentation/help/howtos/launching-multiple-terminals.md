@@ -48,6 +48,19 @@ Good to know:
 * A server limits how many sessions one connection carries (`MaxSessions` in `sshd_config`, 10 by default with OpenSSH). Beyond that limit WebSSH says *The server refused another session on this connection* and opens nothing.
 * It needs the **Next** SSH engine, which is the default one. The entry is not shown on a session of the Legacy engine, on a persistent (mosh) session, on Telnet, on a serial port nor on a local shell.
 
+### From the file browser
+
+The same applies to a file session (SFTP or SCP) opened in the new file browser. Its `⋯` menu offers two entries, both PRO:
+
+* **Duplicate Session** opens a second file browser on the same connection, in the same folder, with the same rights when the session was opened [with sudo](SFTP/sftp-with-sudo.md). It is also in the menu of the session in the sidebar, in the **Connection** menu on Mac and behind <code>Ctrl + Cmd + N</code>.
+* **Open Terminal** opens a terminal on the same connection, as a plain shell. It is not offered when the account has no shell on the server (an SFTP-only account).
+
+Good to know:
+
+* Two browsers of the same server are still two servers for the transfers: a file cannot be dragged from one to the other.
+* A terminal opened from a file session does not forward the [agent](../SSH/agent-forwarding.md), even when the connection asks for it: *Connection Info* says so. Open the connection as a terminal to use the agent.
+* The file browser opened from a terminal with **Browse Files** keeps working when that terminal is closed: the connection stays open until the browser is closed too.
+
 
 ## Open all the connections of a group
 
