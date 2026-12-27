@@ -28,6 +28,27 @@ On iPhone it's also easy as :
 5. Switch between connections by using the "multiple windows" top left icon on the navigation bar
 
 
+## Duplicate a session
+
+Since WebSSH 34.2 an open SSH terminal can be duplicated: **Duplicate Session** opens a second shell on the connection that is already open. Nothing is asked again: no password, no passphrase, no two-factor code, and a jump host is not crossed a second time. This is a PRO feature: the entry is shown to everyone, and the upgrade is offered when it is chosen.
+
+Where to find it:
+
+* the `⋯` menu of the terminal, and the right click on Mac
+* the menu of the session in the sidebar
+* the **Connection** menu on Mac, or <code>Ctrl + Cmd + N</code>
+
+On Mac, and on iPad when [split panes](split-panes-and-broadcast-input.md) are enabled, the new terminal opens in a pane next to the first one. Otherwise it opens on top of the first one, and both are listed with the sessions.
+
+Good to know:
+
+* The new terminal is always a plain shell: the Startup Command of the connection is not run in it. The environment variables of the connection are sent, and the [agent](../SSH/agent-forwarding.md) is forwarded when the first terminal forwards it.
+* The connection stays open until the last terminal on it is closed: closing the first one does not close its copy.
+* **Restart** on one of them opens a new shell on the same connection while another one is still connected. After a network loss, the first terminal that restarts signs in again and the others join it.
+* A server limits how many sessions one connection carries (`MaxSessions` in `sshd_config`, 10 by default with OpenSSH). Beyond that limit WebSSH says *The server refused another session on this connection* and opens nothing.
+* It needs the **Next** SSH engine, which is the default one. The entry is not shown on a session of the Legacy engine, on a persistent (mosh) session, on Telnet, on a serial port nor on a local shell.
+
+
 ## Open all the connections of a group
 
 Since WebSSH 33.5 the connections of a [group](arrange-connections-inside-folders.md) can be opened in one go, one after the other. This is a PRO feature: the menus are shown to everyone, and the upgrade is offered when an entry is chosen.
