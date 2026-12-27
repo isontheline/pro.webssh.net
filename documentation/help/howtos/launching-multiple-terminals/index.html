@@ -2068,6 +2068,19 @@
     Duplicate a session
   </a>
   
+    <nav class="md-nav" aria-label="Duplicate a session">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#from-the-file-browser" class="md-nav__link">
+    From the file browser
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -4430,6 +4443,19 @@
     Duplicate a session
   </a>
   
+    <nav class="md-nav" aria-label="Duplicate a session">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#from-the-file-browser" class="md-nav__link">
+    From the file browser
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -4520,6 +4546,18 @@
 <li><strong>Restart</strong> on one of them opens a new shell on the same connection while another one is still connected. After a network loss, the first terminal that restarts signs in again and the others join it.</li>
 <li>A server limits how many sessions one connection carries (<code>MaxSessions</code> in <code>sshd_config</code>, 10 by default with OpenSSH). Beyond that limit WebSSH says <em>The server refused another session on this connection</em> and opens nothing.</li>
 <li>It needs the <strong>Next</strong> SSH engine, which is the default one. The entry is not shown on a session of the Legacy engine, on a persistent (mosh) session, on Telnet, on a serial port nor on a local shell.</li>
+</ul>
+<h3 id="from-the-file-browser">From the file browser</h3>
+<p>The same applies to a file session (SFTP or SCP) opened in the new file browser. Its <code>⋯</code> menu offers two entries, both PRO:</p>
+<ul>
+<li><strong>Duplicate Session</strong> opens a second file browser on the same connection, in the same folder, with the same rights when the session was opened <a href="../SFTP/sftp-with-sudo/">with sudo</a>. It is also in the menu of the session in the sidebar, in the <strong>Connection</strong> menu on Mac and behind <code>Ctrl + Cmd + N</code>.</li>
+<li><strong>Open Terminal</strong> opens a terminal on the same connection, as a plain shell. It is not offered when the account has no shell on the server (an SFTP-only account).</li>
+</ul>
+<p>Good to know:</p>
+<ul>
+<li>Two browsers of the same server are still two servers for the transfers: a file cannot be dragged from one to the other.</li>
+<li>A terminal opened from a file session does not forward the <a href="../../SSH/agent-forwarding/">agent</a>, even when the connection asks for it: <em>Connection Info</em> says so. Open the connection as a terminal to use the agent.</li>
+<li>The file browser opened from a terminal with <strong>Browse Files</strong> keeps working when that terminal is closed: the connection stays open until the browser is closed too.</li>
 </ul>
 <h2 id="open-all-the-connections-of-a-group">Open all the connections of a group</h2>
 <p>Since WebSSH 33.5 the connections of a <a href="../arrange-connections-inside-folders/">group</a> can be opened in one go, one after the other. This is a PRO feature: the menus are shown to everyone, and the upgrade is offered when an entry is chosen.</p>
