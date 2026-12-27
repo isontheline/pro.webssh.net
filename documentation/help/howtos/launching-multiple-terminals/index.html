@@ -2064,6 +2064,13 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#duplicate-a-session" class="md-nav__link">
+    Duplicate a session
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#open-all-the-connections-of-a-group" class="md-nav__link">
     Open all the connections of a group
   </a>
@@ -4419,6 +4426,13 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#duplicate-a-session" class="md-nav__link">
+    Duplicate a session
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#open-all-the-connections-of-a-group" class="md-nav__link">
     Open all the connections of a group
   </a>
@@ -4490,6 +4504,23 @@
 <li>Launch another SSH or SFTP connection</li>
 <li>Switch between connections by using the "multiple windows" top left icon on the navigation bar</li>
 </ol>
+<h2 id="duplicate-a-session">Duplicate a session</h2>
+<p>Since WebSSH 34.2 an open SSH terminal can be duplicated: <strong>Duplicate Session</strong> opens a second shell on the connection that is already open. Nothing is asked again: no password, no passphrase, no two-factor code, and a jump host is not crossed a second time. This is a PRO feature: the entry is shown to everyone, and the upgrade is offered when it is chosen.</p>
+<p>Where to find it:</p>
+<ul>
+<li>the <code>⋯</code> menu of the terminal, and the right click on Mac</li>
+<li>the menu of the session in the sidebar</li>
+<li>the <strong>Connection</strong> menu on Mac, or <code>Ctrl + Cmd + N</code></li>
+</ul>
+<p>On Mac, and on iPad when <a href="../split-panes-and-broadcast-input/">split panes</a> are enabled, the new terminal opens in a pane next to the first one. Otherwise it opens on top of the first one, and both are listed with the sessions.</p>
+<p>Good to know:</p>
+<ul>
+<li>The new terminal is always a plain shell: the Startup Command of the connection is not run in it. The environment variables of the connection are sent, and the <a href="../../SSH/agent-forwarding/">agent</a> is forwarded when the first terminal forwards it.</li>
+<li>The connection stays open until the last terminal on it is closed: closing the first one does not close its copy.</li>
+<li><strong>Restart</strong> on one of them opens a new shell on the same connection while another one is still connected. After a network loss, the first terminal that restarts signs in again and the others join it.</li>
+<li>A server limits how many sessions one connection carries (<code>MaxSessions</code> in <code>sshd_config</code>, 10 by default with OpenSSH). Beyond that limit WebSSH says <em>The server refused another session on this connection</em> and opens nothing.</li>
+<li>It needs the <strong>Next</strong> SSH engine, which is the default one. The entry is not shown on a session of the Legacy engine, on a persistent (mosh) session, on Telnet, on a serial port nor on a local shell.</li>
+</ul>
 <h2 id="open-all-the-connections-of-a-group">Open all the connections of a group</h2>
 <p>Since WebSSH 33.5 the connections of a <a href="../arrange-connections-inside-folders/">group</a> can be opened in one go, one after the other. This is a PRO feature: the menus are shown to everyone, and the upgrade is offered when an entry is chosen.</p>
 <h3 id="from-the-group-title">From the group title</h3>
@@ -4523,7 +4554,7 @@
   <small>
     
       Last update:
-      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date">November 26, 2026</span>
+      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date">December 27, 2026</span>
       
     
   </small>
