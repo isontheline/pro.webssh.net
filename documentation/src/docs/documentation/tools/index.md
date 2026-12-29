@@ -48,7 +48,7 @@ An e-mail deliverability audit of a domain, in five checks you can enable indivi
 - **SPF**: the full include tree, the 10-lookup limit, void lookups, and a tester that tells what a given sending IP would get (pass, fail, softfail…).
 - **DKIM**: probes 19 common selectors (`default`, `google`, `selector1`, `k1`, `dkim`, `zoho`, `pm`…) plus the ones you add, and flags revoked or test-mode keys.
 - **DMARC**: every tag of the record, including `np`, `psd` and the `t` test-mode tag, with the inherited organizational policy when the subdomain has none.
-- **Blacklists**: the MX addresses against 22 DNS blacklists (Spamhaus ZEN, SpamCop, Barracuda, SORBS, UCEPROTECT…).
+- **Blacklists**: the MX addresses against 19 DNS blacklists (Spamhaus ZEN, SpamCop, Barracuda, UCEPROTECT…).
 - **SMTP**: connects to the three best MX hosts on port 25, times the banner, EHLO and STARTTLS stages, and checks the certificate and the reverse DNS of each IP. Port 25 is often blocked on home and mobile networks; Postmaster says so when it is.
 
 Reports can be copied or shared as text or Markdown. FREE audits 1 domain. Domains and their last report sync with iCloud.
@@ -124,7 +124,7 @@ WebSSH collects nothing, but a network tool has to talk to someone. For the reco
 | Addresses | Cloudflare or Google DNS, then OpenDNS |
 | DNS Lookup | Your system resolvers, with Cloudflare, Google and Quad9 as fallback; Propagation asks up to 29 public resolvers, and the resolvers of the lists you created and checked |
 | Whois | RDAP and WHOIS servers of the registries |
-| Postmaster | Your resolvers, 22 blacklist operators (they see the checked IPs), and the domain's MX hosts on port 25 |
+| Postmaster | Your resolvers, the operators of the 19 blacklists (they see the checked IPs), and the domain's MX hosts on port 25 |
 | Certificate Checker, Ping, Traceroute, Network Scanner | The target only |
 | Secret Share | 1time.io or enclosed.cc, which receive encrypted content and never the key |
 | Public URL | The tunnel provider you picked (tunnl.gg), which sees the visitors' requests in clear and relays them to your target |

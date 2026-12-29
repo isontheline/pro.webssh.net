@@ -44,6 +44,7 @@ On the terminal, press the "..." ellipsis button, choose **Tools**, then **Agent
 | Agent forwarding is a PRO feature | See [WebSSH PRO](/documentation/pricing/), or [restore your purchases](/documentation/help/restore-purchases/) |
 | The server does not allow agent forwarding | Continue below |
 | The agent could not be forwarded | Reconnect. If it happens again, read the WebSSH logs (see the end of this page) |
+| A terminal opened from a file session does not forward the agent | The terminal was opened with **Open Terminal** from the file browser. Open the connection as a terminal instead |
 
 The same reason is shown in the **Connection Info** sheet, in its Security section, and written in the WebSSH logs (**Settings > Maintenance > Log Reports**).
 
