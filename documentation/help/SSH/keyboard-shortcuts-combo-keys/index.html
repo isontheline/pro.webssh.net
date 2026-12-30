@@ -4446,9 +4446,10 @@
 <ul>
 <li><strong><code>Ctrl + L</code></strong> is sent to the remote program: most shells (bash, zsh, fish…) clear the screen and keep the line being typed, while programs such as vim redraw their display.</li>
 <li><strong><code>⌘K</code></strong> works on macOS (also in the menu bar, <strong>Edit</strong> &gt; <strong>Clear Terminal</strong>) and on iPad with a hardware keyboard. WebSSH empties its own display and keeps the current line; nothing is sent to the server.</li>
+<li><strong>Without a hardware keyboard</strong>, since WebSSH 34.2: add the <strong>Clear Terminal</strong> key (<code>{CLEAR}</code>) to the bar above the keyboard, from <strong>Settings → SSH → Keyboard Shortcut Bar</strong>. It does what <code>⌘K</code> does. See <a href="../../howtos/SSH/customise-keyboard-accessory-view-layout/">Keyboard Accessory View Customisation</a>.</li>
 </ul>
 <details class="note">
-<summary>⌘K in tmux, vim and other full-screen programs</summary>
+<summary>⌘K and the Clear Terminal key in tmux, vim and other full-screen programs</summary>
 <p>The program does not know that its display was cleared, so the screen stays incomplete until it is redrawn. Prefer <code>Ctrl + L</code> there. In tmux, <code>Ctrl + B</code> then <code>r</code> redraws the screen.</p>
 </details>
 <details class="warning">
@@ -4461,7 +4462,7 @@
   <small>
     
       Last update:
-      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date">December 16, 2026</span>
+      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date">December 30, 2026</span>
       
     
   </small>
