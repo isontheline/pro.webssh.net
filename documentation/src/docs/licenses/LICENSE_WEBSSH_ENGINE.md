@@ -116,7 +116,7 @@ Where a crate offers a choice of licences, every licence it ships is given.
 | rfc6979 | 0.6.0 | Apache-2.0 OR MIT | https://github.com/RustCrypto/signatures |
 | ring | 0.17.14 | Apache-2.0 AND ISC | https://github.com/briansmith/ring |
 | rsa | 0.10.0 | MIT OR Apache-2.0 | https://github.com/RustCrypto/RSA |
-| russh | 0.66.2 | Apache-2.0 | https://github.com/warp-tech/russh |
+| russh | 0.67.1 | Apache-2.0 | https://github.com/warp-tech/russh |
 | russh-cryptovec | 0.66.2 | Apache-2.0 | https://github.com/warp-tech/russh |
 | russh-sftp | 4.0.0 | Apache-2.0 | https://github.com/AspectUnk/russh-sftp |
 | russh-util | 0.66.0 | Apache-2.0 | https://github.com/warp-tech/russh |
@@ -170,7 +170,7 @@ These crates ship no licence file; their declared licence applies, whose text is
 given below for the other crates that use it:
 
 - delegate 0.13.5: MIT OR Apache-2.0
-- russh 0.66.2: Apache-2.0
+- russh 0.67.1: Apache-2.0
 - russh-cryptovec 0.66.2: Apache-2.0
 - russh-util 0.66.0: Apache-2.0
 

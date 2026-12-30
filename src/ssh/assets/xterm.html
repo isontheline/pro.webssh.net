@@ -28,6 +28,7 @@
     <script src="base64.js"></script>
     <script src="xterm-tests.js"></script>
     <script src="xterm-webssh.js"></script>
+    <script src="xterm-renderer.js"></script>
     <script src="xterm.js"></script>
     <script src="xterm-addon-fit.js"></script>
     <script src="xterm-addon-search.js"></script>
@@ -69,25 +70,23 @@
         );
 
       // Load renderer addon :
-      // ObjC resolves the renderer mode before passing it (handles auto/lockdown).
-      // Fallback to canvas if not received.
-      const useCanvasRenderer = terminalSettings.rendererMode !== "webgl";
-
-      if (useCanvasRenderer) {
-        const canvasAddon = new CanvasAddon.CanvasAddon();
-        canvasAddon._addonType = "CanvasAddon";
-        terminal.loadAddon(canvasAddon);
-      } else {
-        const webglAddon = new WebglAddon.WebglAddon(true);
-        webglAddon._addonType = "WebglAddon";
-        webglAddon.onContextLoss((e) => {
-          webglAddon.dispose();
-          setTimeout(() => {
-            terminal.loadAddon(webglAddon);
-          }, 500);
-        });
-        terminal.loadAddon(webglAddon);
-      }
+      // ObjC resolves the renderer mode before passing it (auto / lockdown),
+      // but only the page knows what the web view really allows : Lockdown
+      // Mode refuses WebGL and the app does not see it on macOS (#1842, as
+      // #1295 on iOS). RendererHelper (xterm-renderer.js) tests WebGL2 first
+      // and falls back to Canvas : like any addon, the renderer must never
+      // prevent terminal.open() below.
+      RendererHelper.load(terminal, terminalSettings.rendererMode, {
+        createWebgl: () => new WebglAddon.WebglAddon(true),
+        createCanvas: () => new CanvasAddon.CanvasAddon(),
+        hasWebGL2: () => RendererHelper.hasWebGL2(document),
+        log: (message, error) =>
+          TerminalHelper.logError({
+            message: message,
+            error: error,
+            lineno: 0,
+          }),
+      });
 
       // Inline images (SIXEL + iTerm2 inline images) #1457 #1708 ->
       // @xterm/addon-image draws on its own <canvas class="xterm-image-layer">
