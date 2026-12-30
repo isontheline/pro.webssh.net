@@ -33,8 +33,9 @@ To copy everything without selecting it, use the **...** menu of the terminal, t
 
 * **`Ctrl + L`** is sent to the remote program: most shells (bash, zsh, fish…) clear the screen and keep the line being typed, while programs such as vim redraw their display.
 * **`⌘K`** works on macOS (also in the menu bar, **Edit** > **Clear Terminal**) and on iPad with a hardware keyboard. WebSSH empties its own display and keeps the current line; nothing is sent to the server.
+* **Without a hardware keyboard**, since WebSSH 34.2: add the **Clear Terminal** key (`{CLEAR}`) to the bar above the keyboard, from **Settings → SSH → Keyboard Shortcut Bar**. It does what `⌘K` does. See [Keyboard Accessory View Customisation](../howtos/SSH/customise-keyboard-accessory-view-layout.md).
 
-??? note "⌘K in tmux, vim and other full-screen programs"
+??? note "⌘K and the Clear Terminal key in tmux, vim and other full-screen programs"
     The program does not know that its display was cleared, so the screen stays incomplete until it is redrawn. Prefer `Ctrl + L` there. In tmux, `Ctrl + B` then `r` redraws the screen.
 
 ??? warning "⌥⌘K closes the connection"

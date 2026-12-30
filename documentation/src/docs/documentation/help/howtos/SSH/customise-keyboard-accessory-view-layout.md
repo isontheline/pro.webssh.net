@@ -98,6 +98,7 @@ When you press a Special Key, the corresponding action will be executed.
 | {ALT}            | Alt / Meta / Option Key                                          | 32.4             |
 | {ARROWS}         | The all-in-one four arrows key                                   | 23.0             |
 | {BRACKETS}       | All brackets options on same key                                 | 28.3             |
+| {CLEAR}          | Clear Terminal Key : Clear the screen and the scrollback of the terminal, like `⌘K`. Nothing is sent to the server, see [Clear the terminal](../../SSH/keyboard-shortcuts-combo-keys.md#clear-the-terminal) | 34.2 |
 | {COMPOSE}        | Compose Key : Swap the keys for a multi-line text field to write a prompt or a long command, then send it to the terminal, see [Compose Bar](../compose-bar.md) | 33.4 |
 | {COPY_ALL}       | Copy All Key : Copy the whole terminal buffer (screen + scrollback) to the clipboard | 33.2 |
 | {COPY_SCREEN}    | Copy Screen Key : Copy the visible terminal screen to the clipboard | 33.2          |
