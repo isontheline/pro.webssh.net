@@ -76,7 +76,7 @@
       // #1295 on iOS). RendererHelper (xterm-renderer.js) tests WebGL2 first
       // and falls back to Canvas : like any addon, the renderer must never
       // prevent terminal.open() below.
-      RendererHelper.load(terminal, terminalSettings.rendererMode, {
+      const renderer = RendererHelper.load(terminal, terminalSettings.rendererMode, {
         createWebgl: () => new WebglAddon.WebglAddon(true),
         createCanvas: () => new CanvasAddon.CanvasAddon(),
         hasWebGL2: () => RendererHelper.hasWebGL2(document),
@@ -87,6 +87,9 @@
             lineno: 0,
           }),
       });
+
+      // The app shows the renderer really used in "Connection Info" :
+      JS2IOS.calliOSFunction("notifyTerminalRenderer", renderer.type);
 
       // Inline images (SIXEL + iTerm2 inline images) #1457 #1708 ->
       // @xterm/addon-image draws on its own <canvas class="xterm-image-layer">
