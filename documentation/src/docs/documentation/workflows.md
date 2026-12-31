@@ -125,7 +125,7 @@ When the terminal is on a saved SSH host, its item carries that host: a node tha
 *Send a command* works in terminals you already have open, where *Run a command* opens a connection of its own. It has two modes:
 
 * **In the terminal**: the text is typed there, as you would. It shows on screen and goes to whatever is running in that terminal: a shell, but also an editor or a password prompt, so make sure the terminal is waiting for a command. With **Press Return** off, the text is left on the line for you to check and run. Nothing comes back to the workflow; to read what was printed, add a *Wait* node after it.
-* **In the background**: the command runs on the connection of the session, with nothing on screen, and the node gives its output (`text`) and exit status (`exitCode`), like *Run a command*. It needs no saved password or key, since the session is already open. SSH sessions only, not through a jump host, and no command that asks a question.
+* **In the background**: the command runs on the connection of the session, with nothing on screen, and the node gives its output (`text`) and exit status (`exitCode`), like *Run a command*. It needs no saved password or key, since the session is already open. SSH sessions only, and no command that asks a question. With the Legacy SSH engine, a session that goes through a jump host is refused.
 
 **Sessions** says which terminals: the **session of each item** (put *Open sessions* before), the **session the run came from** (the terminal where you selected the text that started the workflow), **all open sessions**, or **those of some hosts**. When no open terminal fits, the node fails.
 

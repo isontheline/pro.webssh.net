@@ -32,7 +32,7 @@ One more setting lives next to *State Bar Strategy*:
 The former *Recording Button* setting is gone: keep or remove the **Recording** item in your list instead.
 
 !!! warning "Not available for every session"
-    The State Bar is not available when the session goes through a jump host ("Connect Through"), nor on Telnet sessions. It is available on SSH and mosh sessions.
+    The State Bar is available on SSH and mosh sessions, not on Telnet sessions. On a session that goes through a jump host ("Connect Through"), it needs the **Next** SSH engine, which is the default one: with the Legacy engine the State Bar is not shown there, whatever the State Bar setting of the connection.
 
 ## Compose the State Bar
 1. Go to Settings → Terminal → State Bar (or tap Customize in the State Bar menu of any terminal).
@@ -214,6 +214,6 @@ A script can also say something without failing: `console.warn` and `console.err
 
 ## Known Issues / Limitations
 * When using `$ssh.exec`, avoid long running commands: they block the State Bar until they finish. Use the [Linux `timeout`](https://www.man7.org/linux/man-pages/man1/timeout.1.html) command to limit the execution time.
-* The State Bar is not available through a jump host ("Connect Through"), nor on Telnet sessions.
+* The State Bar is not available on Telnet sessions, nor through a jump host ("Connect Through") when the connection runs on the Legacy SSH engine. If the connection or its jump host was set to Legacy, change it back in its **Security** options, under **SSH Engine**.
 * On a mosh session, `$ssh.exec` always returns `null` (there is no SSH session any more once mosh-server is started). See [`$mosh`](javascript-api.md#mosh).
 * With poor or no network, `$ssh.exec` may freeze the State Bar and other UI elements. Disable the State Bar for that connection to avoid it.

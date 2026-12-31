@@ -74,7 +74,7 @@ To reach a web interface behind the bastion, for example a Proxmox or Grafana pa
 
 ## Not Available Through a Jump Host
 
-- The [Terminal State Bar](/documentation/terminal-state-bar/) is not shown on sessions going through a jump host.
+- With the Legacy SSH engine, the [Terminal State Bar](/documentation/terminal-state-bar/), the background commands and file tools of [AI assistants](/documentation/help/intelligence/api-mcp-server/) and the *In the background* mode of a [workflow](/documentation/workflows/) are not available on sessions going through a jump host. They are with the **Next** SSH engine, which is the default one.
 - **Ping** and **Traceroute** are removed from the terminal Tools menu, as they would test the bastion, not the target.
 
 ## Troubleshooting
