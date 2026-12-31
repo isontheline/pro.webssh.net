@@ -4663,7 +4663,7 @@
 <p>The former <em>Recording Button</em> setting is gone: keep or remove the <strong>Recording</strong> item in your list instead.</p>
 <div class="admonition warning">
 <p class="admonition-title">Not available for every session</p>
-<p>The State Bar is not available when the session goes through a jump host ("Connect Through"), nor on Telnet sessions. It is available on SSH and mosh sessions.</p>
+<p>The State Bar is available on SSH and mosh sessions, not on Telnet sessions. On a session that goes through a jump host ("Connect Through"), it needs the <strong>Next</strong> SSH engine, which is the default one: with the Legacy engine the State Bar is not shown there, whatever the State Bar setting of the connection.</p>
 </div>
 <h2 id="compose-the-state-bar">Compose the State Bar</h2>
 <ol>
@@ -4915,7 +4915,7 @@
 <h2 id="known-issues-limitations">Known Issues / Limitations</h2>
 <ul>
 <li>When using <code>$ssh.exec</code>, avoid long running commands: they block the State Bar until they finish. Use the <a href="https://www.man7.org/linux/man-pages/man1/timeout.1.html">Linux <code>timeout</code></a> command to limit the execution time.</li>
-<li>The State Bar is not available through a jump host ("Connect Through"), nor on Telnet sessions.</li>
+<li>The State Bar is not available on Telnet sessions, nor through a jump host ("Connect Through") when the connection runs on the Legacy SSH engine. If the connection or its jump host was set to Legacy, change it back in its <strong>Security</strong> options, under <strong>SSH Engine</strong>.</li>
 <li>On a mosh session, <code>$ssh.exec</code> always returns <code>null</code> (there is no SSH session any more once mosh-server is started). See <a href="javascript-api/#mosh"><code>$mosh</code></a>.</li>
 <li>With poor or no network, <code>$ssh.exec</code> may freeze the State Bar and other UI elements. Disable the State Bar for that connection to avoid it.</li>
 </ul>
@@ -4925,7 +4925,7 @@
   <small>
     
       Last update:
-      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date">November 17, 2026</span>
+      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date">December 31, 2026</span>
       
     
   </small>

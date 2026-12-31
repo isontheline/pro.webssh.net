@@ -4878,7 +4878,7 @@
 <p><em>Send a command</em> works in terminals you already have open, where <em>Run a command</em> opens a connection of its own. It has two modes:</p>
 <ul>
 <li><strong>In the terminal</strong>: the text is typed there, as you would. It shows on screen and goes to whatever is running in that terminal: a shell, but also an editor or a password prompt, so make sure the terminal is waiting for a command. With <strong>Press Return</strong> off, the text is left on the line for you to check and run. Nothing comes back to the workflow; to read what was printed, add a <em>Wait</em> node after it.</li>
-<li><strong>In the background</strong>: the command runs on the connection of the session, with nothing on screen, and the node gives its output (<code>text</code>) and exit status (<code>exitCode</code>), like <em>Run a command</em>. It needs no saved password or key, since the session is already open. SSH sessions only, not through a jump host, and no command that asks a question.</li>
+<li><strong>In the background</strong>: the command runs on the connection of the session, with nothing on screen, and the node gives its output (<code>text</code>) and exit status (<code>exitCode</code>), like <em>Run a command</em>. It needs no saved password or key, since the session is already open. SSH sessions only, and no command that asks a question. With the Legacy SSH engine, a session that goes through a jump host is refused.</li>
 </ul>
 <p><strong>Sessions</strong> says which terminals: the <strong>session of each item</strong> (put <em>Open sessions</em> before), the <strong>session the run came from</strong> (the terminal where you selected the text that started the workflow), <strong>all open sessions</strong>, or <strong>those of some hosts</strong>. When no open terminal fits, the node fails.</p>
 <p>The values of the references are protected for the shell, as in <em>Run a command</em>.</p>
@@ -4994,7 +4994,7 @@
   <small>
     
       Last update:
-      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date">December 23, 2026</span>
+      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date">December 31, 2026</span>
       
     
   </small>
